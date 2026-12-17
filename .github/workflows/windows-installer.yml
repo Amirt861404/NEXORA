@@ -45,6 +45,9 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+      - name: Generate Windows and application icons
+        run: npm run tauri icon src-tauri/icons/icon.svg
+
       - name: Build Windows installers
         run: npm run tauri build
 
