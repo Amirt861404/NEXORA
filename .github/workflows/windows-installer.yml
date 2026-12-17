@@ -14,10 +14,20 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      # Git checkout on this runner expects SHA-1; this repository exposes SHA-256 object IDs.
+      # Download the source archive through GitHub's API to avoid the incompatible Git fetch.
+      - name: Download source archive
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "nexora-source.zip"
+          $destination = Join-Path $env:RUNNER_TEMP "nexora-source"
+          Invoke-WebRequest -Uri "https://api.github.com/repos/Amirt861404/NEXORA/zipball/main" -OutFile $archive -Headers @{ "Accept" = "application/vnd.github+json" }
+          Expand-Archive -LiteralPath $archive -DestinationPath $destination -Force
+          $root = Get-ChildItem -LiteralPath $destination -Directory | Select-Object -First 1
+          if (-not $root) { throw "The source archive did not contain a repository folder." }
+          Get-ChildItem -LiteralPath $root.FullName -Force | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination $env:GITHUB_WORKSPACE -Recurse -Force
+          }
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
