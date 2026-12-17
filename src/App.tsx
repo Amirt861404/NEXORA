@@ -6,24 +6,32 @@ type Product = {
   category: string;
   mark: string;
   tone: string;
-  status: "planned" | "active";
+  state: "planned" | "preview";
 };
 
 const products: Product[] = [
-  { name: "ORVIA", subtitle: "اسناد و نوشتار", category: "بهره‌وری", mark: "O", tone: "coral", status: "planned" },
-  { name: "VYRA", subtitle: "ارائه و روایت بصری", category: "بهره‌وری", mark: "V", tone: "lime", status: "planned" },
-  { name: "ZENTIQ", subtitle: "صفحات گسترده و داده", category: "داده", mark: "Z", tone: "blue", status: "planned" },
-  { name: "PIXORA", subtitle: "تصویر و طراحی", category: "خلاقیت", mark: "P", tone: "pink", status: "planned" },
-  { name: "AUDIRA", subtitle: "ضبط و تدوین صدا", category: "رسانه", mark: "A", tone: "orange", status: "planned" },
-  { name: "PERVA", subtitle: "مدیریت و ویرایش PDF", category: "بهره‌وری", mark: "P", tone: "violet", status: "planned" }
+  { name: "ORVIA", subtitle: "اسناد، نوشتن و نشر", category: "بهره‌وری", mark: "O", tone: "coral", state: "planned" },
+  { name: "VYRA", subtitle: "ارائه و روایت بصری", category: "بهره‌وری", mark: "V", tone: "lime", state: "planned" },
+  { name: "ZENTIQ", subtitle: "صفحات گسترده و تحلیل داده", category: "داده", mark: "Z", tone: "blue", state: "planned" },
+  { name: "PIXORA", subtitle: "ویرایش تصویر و طراحی", category: "خلاقیت", mark: "P", tone: "pink", state: "planned" },
+  { name: "AUDIRA", subtitle: "ضبط و تدوین صدا", category: "رسانه", mark: "A", tone: "orange", state: "planned" },
+  { name: "PERVA", subtitle: "مدیریت و ویرایش PDF", category: "بهره‌وری", mark: "P", tone: "violet", state: "planned" }
 ];
 
 const categories = ["همه", "بهره‌وری", "خلاقیت", "رسانه", "داده"];
+const quickLinks = [
+  { title: "همه برنامه‌ها", detail: "مرور محصولات اکوسیستم", icon: "▦", tone: "plum" },
+  { title: "NEXORA INTELLIGENCE", detail: "مرکز هوش مصنوعی محلی", icon: "✳", tone: "green" },
+  { title: "فضای کاری من", detail: "پروژه‌ها و فعالیت‌ها", icon: "◫", tone: "amber" },
+  { title: "شخصی‌سازی", detail: "تم، ظاهر و دسترس‌پذیری", icon: "◈", tone: "blue" }
+];
 
 export default function App() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("همه");
   const [dark, setDark] = useState(true);
+  const [activeNav, setActiveNav] = useState("خانه");
+  const [notice, setNotice] = useState("");
 
   const filtered = useMemo(() => products.filter((product) => {
     const matchesCategory = category === "همه" || product.category === category;
@@ -31,29 +39,38 @@ export default function App() {
     return matchesCategory && text.includes(query.toLocaleLowerCase("fa"));
   }), [category, query]);
 
+  const goToProducts = () => {
+    setActiveNav("برنامه‌ها");
+    document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <main className={dark ? "shell dark" : "shell light"} dir="rtl">
       <aside className="sidebar">
-        <div className="brand-lockup">
+        <button className="brand-lockup" onClick={() => { setActiveNav("خانه"); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label="بازگشت به خانه">
           <div className="brand-symbol"><span /><span /><span /></div>
           <div><strong>NEXORA</strong><small>ONE / COMMAND</small></div>
-        </div>
+        </button>
         <div className="side-label">فضای کاری</div>
-        <button className="nav-item selected"><span className="nav-glyph">⌂</span> خانه <kbd>⌘ 1</kbd></button>
-        <button className="nav-item"><span className="nav-glyph">▦</span> همه برنامه‌ها</button>
-        <button className="nav-item"><span className="nav-glyph">✳</span> هوش مصنوعی</button>
-        <button className="nav-item"><span className="nav-glyph">◈</span> گالری تم‌ها</button>
+        {[
+          ["خانه", "⌂"], ["برنامه‌ها", "▦"], ["هوش مصنوعی", "✳"], ["گالری تم‌ها", "◈"]
+        ].map(([label, glyph]) => (
+          <button key={label} className={activeNav === label ? "nav-item selected" : "nav-item"} onClick={() => label === "برنامه‌ها" ? goToProducts() : (setActiveNav(label), setNotice(label === "خانه" ? "" : "این بخش در نقشه راه NEXORA قرار دارد."))}>
+            <span className="nav-glyph">{glyph}</span>{label}
+            {label === "خانه" && <kbd>⌘ 1</kbd>}
+          </button>
+        ))}
         <div className="side-spacer" />
-        <div className="offline-card"><span className="online-dot" /><div><b>حالت محلی فعال</b><small>بدون نیاز به اینترنت</small></div></div>
-        <button className="nav-item"><span className="nav-glyph">⚙</span> تنظیمات</button>
-        <div className="sidebar-foot">NEXORA / PREVIEW 0.1</div>
+        <div className="offline-card"><span className="online-dot" /><div><b>آماده برای کار محلی</b><small>هسته لانچر بدون حساب اجباری</small></div></div>
+        <button className="nav-item" onClick={() => setNotice("تنظیمات کامل در مرحله بعد اضافه می‌شود.")}><span className="nav-glyph">⚙</span>تنظیمات</button>
+        <div className="sidebar-foot">NEXORA / PREVIEW 0.2</div>
       </aside>
 
       <section className="workspace">
         <header className="topbar">
           <div className="breadcrumb">NEXORA <span>/</span> فضای کاری</div>
           <div className="top-actions">
-            <span className="local-pill"><i /> آفلاین</span>
+            <span className="local-pill"><i /> محلی</span>
             <button className="icon-button" aria-label="تغییر پوسته" onClick={() => setDark(!dark)}>{dark ? "☼" : "☾"}</button>
             <div className="avatar">N</div>
           </div>
@@ -62,41 +79,66 @@ export default function App() {
         <div className="content">
           <section className="welcome">
             <div className="welcome-copy">
-              <div className="eyebrow"><span /> YOUR DIGITAL SPACE</div>
-              <h1>همه‌چیز از اینجا<br /><em>شروع می‌شود.</em></h1>
-              <p>به فضای کاری نکسورا خوش آمدی. ابزارهایت را پیدا کن، ایده‌هایت را بساز و مسیر خودت را ادامه بده.</p>
-              <div className="welcome-meta"><span className="meta-mark">✳</span> یک اکوسیستم، انتخاب‌های بی‌نهایت <b>—</b> ساخته‌شده برای تو</div>
+              <div className="eyebrow"><span /> THE NEXT SPACE IS YOURS</div>
+              <h1>مرزها را کنار بزن.<br /><em>از اینجا آغاز کن.</em></h1>
+              <p>مرکز فرماندهی اکوسیستم نکسورا؛ جایی برای دسترسی به ابزارها، ساختن ایده‌ها و شکل‌دادن به جریان کار خودت.</p>
+              <div className="welcome-actions">
+                <button className="primary-action" onClick={goToProducts}>کاوش برنامه‌ها <span>↗</span></button>
+                <span className="welcome-meta">یک فضای کاری، انتخاب‌های بی‌نهایت</span>
+              </div>
             </div>
             <div className="orbital-art" aria-hidden="true">
               <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
               <div className="core-shape"><span>N</span></div><i className="satellite sat-one" /><i className="satellite sat-two" /><i className="satellite sat-three" />
               <div className="art-caption">EXPLORE / CREATE / EVOLVE</div>
             </div>
-            <div className="hero-index">01 <span>/ 04</span></div>
+            <div className="hero-index">N° 01 <span>/ NEXORA ONE</span></div>
           </section>
 
-          <section className="section-head">
-            <div><div className="eyebrow">YOUR TOOLKIT</div><h2>برنامه‌های تو</h2></div>
-            <span className="count-label">{products.length.toString().padStart(2, "0")} محصول در پیش‌نمایش</span>
+          {notice && <div className="notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")}>×</button></div>}
+
+          <section className="quick-section">
+            <div className="section-head"><div><div className="eyebrow">YOUR CONTROL CENTER</div><h2>دسترسی سریع</h2></div><span className="count-label">فضای تو، با ریتم تو</span></div>
+            <div className="quick-grid">
+              {quickLinks.map((item) => <button className="quick-card" key={item.title} onClick={() => item.title === "همه برنامه‌ها" ? goToProducts() : setNotice("این بخش در نسخه‌های بعدی فعال می‌شود.")}>
+                <span className={"quick-icon " + item.tone}>{item.icon}</span><span className="quick-copy"><b>{item.title}</b><small>{item.detail}</small></span><span className="quick-arrow">↗</span>
+              </button>)}
+            </div>
           </section>
 
-          <div className="toolbar">
-            <div className="filters">{categories.map((item) => <button key={item} className={category === item ? "filter active" : "filter"} onClick={() => setCategory(item)}>{item}</button>)}</div>
-            <label className="search"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جست‌وجوی برنامه..." /></label>
-          </div>
+          <section id="products" className="products-section">
+            <div className="section-head"><div><div className="eyebrow">THE NEXORA ECOSYSTEM</div><h2>برنامه‌های اکوسیستم</h2></div><span className="count-label">{filtered.length.toString().padStart(2, "0")} از {products.length.toString().padStart(2, "0")} مورد نمایشی</span></div>
+            <div className="toolbar">
+              <div className="filters">{categories.map((item) => <button key={item} className={category === item ? "filter active" : "filter"} onClick={() => setCategory(item)}>{item}</button>)}</div>
+              <label className="search"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="جست‌وجوی برنامه..." aria-label="جست‌وجوی برنامه‌ها" /></label>
+            </div>
+            <div className="product-grid">
+              {filtered.map((product, index) => (
+                <article className="product-card" key={product.name} style={{ animationDelay: index * 45 + "ms" }}>
+                  <div className="product-top"><div className={"product-mark " + product.tone}>{product.mark}</div><span className="product-code">N / {String(index + 1).padStart(2, "0")}</span></div>
+                  <div className="product-info"><h3>{product.name}</h3><p>{product.subtitle}</p></div>
+                  <div className="product-bottom"><span className="status"><i /> در نقشه راه</span><span className="launch-arrow">↗</span></div>
+                </article>
+              ))}
+              {filtered.length === 0 && <div className="empty-state">برنامه‌ای با این مشخصات پیدا نشد.</div>}
+            </div>
+          </section>
 
-          <div className="product-grid">
-            {filtered.map((product, index) => (
-              <article className="product-card" key={product.name} style={{ animationDelay: index * 45 + "ms" }}>
-                <div className="product-top"><div className={"product-mark " + product.tone}>{product.mark}</div><span className="more">···</span></div>
-                <div className="product-info"><h3>{product.name}</h3><p>{product.subtitle}</p></div>
-                <div className="product-bottom"><span className="status"><i /> در نقشه راه</span><span className="launch-arrow">↗</span></div>
-              </article>
-            ))}
-            {filtered.length === 0 && <div className="empty-state">برنامه‌ای با این مشخصات پیدا نشد.</div>}
-          </div>
+          <section className="bottom-grid">
+            <article className="feature-panel">
+              <div className="panel-kicker">BUILT AROUND YOU</div><div className="feature-symbol">✳</div>
+              <h3>فضای دیجیتال،<br /><em>با انتخاب تو.</em></h3>
+              <p>نکسورا با رویکرد محلی و حریم خصوصی‌محور طراحی می‌شود؛ کنترل تجربه همیشه دست توست.</p>
+            </article>
+            <article className="updates-panel">
+              <div className="panel-heading"><div><div className="eyebrow">WHAT'S NEXT</div><h3>در مسیر ساخت</h3></div><span className="update-mark">↗</span></div>
+              <div className="update-row"><span className="update-number">01</span><div><b>تکمیل تجربه دسکتاپ</b><small>بهبود تعامل‌ها و واکنش‌گرایی</small></div><i /></div>
+              <div className="update-row"><span className="update-number">02</span><div><b>هسته NEXORA CORE</b><small>پایه یکپارچگی محصولات</small></div><i /></div>
+              <div className="update-row"><span className="update-number">03</span><div><b>هوش مصنوعی محلی</b><small>بررسی مدل‌ها و سخت‌افزار</small></div><i /></div>
+            </article>
+          </section>
 
-          <footer className="footer"><span>© NEXORA — ساخته‌شده برای فراتر رفتن</span><span>LOCAL FIRST <b>·</b> PRIVACY BY DESIGN <b>·</b> V 0.1.0</span></footer>
+          <footer className="footer"><span>© NEXORA — ساخته‌شده برای فراتر رفتن</span><span>LOCAL FIRST <b>·</b> PRIVACY BY DESIGN <b>·</b> V 0.2.0</span></footer>
         </div>
       </section>
     </main>
