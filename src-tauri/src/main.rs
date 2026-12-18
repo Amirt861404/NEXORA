@@ -288,3 +288,90 @@ fn main() {
         .run(tauri::generate_context!())
         .expect("error while running NEXORA ONE");
 }
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn release() -> PackageRelease {
+        PackageRelease {
+            version: "1.0.0".into(),
+            platform: "windows".into(),
+            architecture: "x86_64".into(),
+            download_url: "https://github.com/example/release.zip".into(),
+            sha256: "a".repeat(64),
+            size_bytes: 1024,
+            min_core_version: "0.1.0".into(),
+            archive_format: "zip".into(),
+        }
+    }
+
+    #[test]
+    fn product_ids_reject_paths_and_invalid_characters() {
+        assert!(valid_id("nexora-notiva"));
+        assert!(valid_id("product-2"));
+        assert!(!valid_id(""));
+        assert!(!valid_id("../notiva"));
+        assert!(!valid_id("NEXORA"));
+        assert!(!valid_id("two words"));
+    }
+
+    #[test]
+    fn package_versions_accept_only_bounded_version_characters() {
+        assert!(valid_version("1.2.3"));
+        assert!(valid_version("1.2.3-beta.1"));
+        assert!(!valid_version(""));
+        assert!(!valid_version("1.0.0\\n"));
+        assert!(!valid_version(&"1".repeat(65)));
+    }
+
+    #[test]
+    fn download_allowlist_rejects_lookalikes_and_unsafe_urls() {
+        assert!(is_trusted_download_url(&reqwest::Url::parse("https://github.com/owner/repo/releases/download/v1/app.zip").unwrap()));
+        assert!(is_trusted_download_url(&reqwest::Url::parse("https://objects.githubusercontent.com/assets/app.zip").unwrap()));
+        assert!(!is_trusted_download_url(&reqwest::Url::parse("https://github.com.attacker.example/app.zip").unwrap()));
+        assert!(!is_trusted_download_url(&reqwest::Url::parse("http://github.com/app.zip").unwrap()));
+        assert!(!is_trusted_download_url(&reqwest::Url::parse("https://github.com:8443/app.zip").unwrap()));
+        assert!(!is_trusted_download_url(&reqwest::Url::parse("https://user:pass@github.com/app.zip").unwrap()));
+    }
+
+    #[test]
+    fn release_manifest_validation_checks_format_digest_size_and_host() {
+        let valid = release();
+        assert!(verify_release(&valid).is_ok());
+
+        let mut invalid = release();
+        invalid.archive_format = "tar".into();
+        assert!(verify_release(&invalid).is_err());
+
+        let mut invalid = release();
+        invalid.sha256 = "not-a-digest".into();
+        assert!(verify_release(&invalid).is_err());
+
+        let mut invalid = release();
+        invalid.size_bytes = MAX_PACKAGE_BYTES + 1;
+        assert!(verify_release(&invalid).is_err());
+
+        let mut invalid = release();
+        invalid.download_url = "https://github.com.attacker.example/package.zip".into();
+        assert!(verify_release(&invalid).is_err());
+    }
+
+    #[test]
+    fn bundled_catalog_has_unique_ids_and_complete_display_metadata() {
+        let (_, products) = catalog().expect("bundled catalog must parse");
+        assert!(products.len() >= 55, "the approved product catalog must include at least 55 entries");
+        let mut ids = std::collections::HashSet::new();
+        for product in products {
+            assert!(valid_id(&product.product_id), "invalid product id: {}", product.product_id);
+            assert!(ids.insert(product.product_id.clone()), "duplicate product id: {}", product.product_id);
+            assert!(!product.display_name.trim().is_empty(), "missing display name");
+            assert!(!product.description.trim().is_empty(), "missing description for {}", product.product_id);
+            assert!(!product.category.trim().is_empty(), "missing category for {}", product.product_id);
+            if let Some(package) = product.package.as_ref() {
+                verify_release(package).expect("published packages must pass manifest validation");
+            }
+        }
+    }
+}

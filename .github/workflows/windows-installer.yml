@@ -46,6 +46,9 @@ jobs:
         with:
           targets: x86_64-pc-windows-msvc
 
+      - name: Run Rust unit tests
+        run: cargo test --manifest-path src-tauri/Cargo.toml
+
       - name: Build frontend
         run: npm run build
 
