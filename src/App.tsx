@@ -32,6 +32,7 @@ export default function App() {
   const [dark, setDark] = useState(true);
   const [activeNav, setActiveNav] = useState("خانه");
   const [notice, setNotice] = useState("");
+  const [edition, setEdition] = useState<"modular" | "complete">("modular");
 
   const filtered = useMemo(() => products.filter((product) => {
     const matchesCategory = category === "همه" || product.category === category;
@@ -53,9 +54,9 @@ export default function App() {
         </button>
         <div className="side-label">فضای کاری</div>
         {[
-          ["خانه", "⌂"], ["برنامه‌ها", "▦"], ["هوش مصنوعی", "✳"], ["گالری تم‌ها", "◈"]
+          ["خانه", "⌂"], ["مرکز برنامه‌ها", "▦"], ["هوش مصنوعی", "✳"], ["گالری تم‌ها", "◈"]
         ].map(([label, glyph]) => (
-          <button key={label} className={activeNav === label ? "nav-item selected" : "nav-item"} onClick={() => label === "برنامه‌ها" ? goToProducts() : (setActiveNav(label), setNotice(label === "خانه" ? "" : "این بخش در نقشه راه NEXORA قرار دارد."))}>
+          <button key={label} className={activeNav === label ? "nav-item selected" : "nav-item"} onClick={() => label === "مرکز برنامه‌ها" ? (setActiveNav(label), setNotice("")) : (setActiveNav(label), setNotice(label === "خانه" ? "" : "این بخش در نقشه راه NEXORA قرار دارد."))}>
             <span className="nav-glyph">{glyph}</span>{label}
             {label === "خانه" && <kbd>⌘ 1</kbd>}
           </button>
@@ -77,6 +78,28 @@ export default function App() {
         </header>
 
         <div className="content">
+          {activeNav === "مرکز برنامه‌ها" ? (
+            <section className="app-center-page">
+              <div className="app-center-heading">
+                <div><div className="eyebrow">NEXORA APP CENTER</div><h1>مرکز برنامه‌ها</h1><p>برنامه‌های نکسورا را ببین، نسخه نصب موردنظرت را انتخاب کن و مجموعه خودت را بساز.</p></div>
+                <div className="app-center-stamp">N / STORE<br/><span>LOCAL-FIRST</span></div>
+              </div>
+              <div className="edition-heading"><div><div className="eyebrow">CHOOSE YOUR EXPERIENCE</div><h2>نسخه مرکز فرماندهی</h2></div><span className="count-label">این انتخاب، پروفایل نصب را مشخص می‌کند</span></div>
+              <div className="edition-grid">
+                <button className={edition === "modular" ? "edition-card chosen" : "edition-card"} onClick={() => setEdition("modular")}>
+                  <span className="edition-radio">{edition === "modular" ? "●" : "○"}</span><span className="edition-tag">FLEXIBLE SETUP</span><h3>Modular Edition</h3><p>خود NEXORA ONE و اجزای ضروری نصب می‌شوند؛ برنامه‌ها را هر زمان جداگانه انتخاب می‌کنی.</p><b>نصب انتخابی برنامه‌ها</b>
+                </button>
+                <button className={edition === "complete" ? "edition-card chosen" : "edition-card"} onClick={() => setEdition("complete")}>
+                  <span className="edition-radio">{edition === "complete" ? "●" : "○"}</span><span className="edition-tag">FULL EXPERIENCE</span><h3>Complete Edition</h3><p>برای دریافت مجموعه کامل برنامه‌های سازگار نکسورا در یک فرایند نصب واحد.</p><b>مجموعه کامل محصولات</b>
+                </button>
+              </div>
+              <div className="catalog-heading"><div><div className="eyebrow">EXPLORE PRODUCTS</div><h2>کاتالوگ برنامه‌ها</h2></div><span className="catalog-state"><i/> کاتالوگ نمایشی · بسته‌ها هنوز منتشر نشده‌اند</span></div>
+              <div className="catalog-grid">
+                {products.map((product) => <article className="catalog-card" key={product.name}><div className="catalog-card-top"><div className={"product-mark " + product.tone}>{product.mark}</div><span className="catalog-category">{product.category}</span></div><h3>{product.name}</h3><p>{product.subtitle}</p><div className="catalog-card-bottom"><span className="package-unavailable">بسته نصب منتشر نشده</span><button disabled title="پس از انتشار بسته مستقل فعال می‌شود">به‌زودی</button></div></article>)}
+              </div>
+              <div className="distribution-note"><b>چرا هنوز نصب فعال نیست؟</b><span>برای نصب واقعی، هر محصول به بسته مستقل، نسخه سازگار و فایل انتشار معتبر نیاز دارد. این بخش اکنون رابط اولیه و انتخاب Edition را نشان می‌دهد؛ دانلود و نصب خودکار هنوز پیاده‌سازی نشده است.</span></div>
+            </section>
+          ) : <>
           <section className="welcome">
             <div className="welcome-copy">
               <div className="eyebrow"><span /> THE NEXT SPACE IS YOURS</div>
@@ -100,7 +123,7 @@ export default function App() {
           <section className="quick-section">
             <div className="section-head"><div><div className="eyebrow">YOUR CONTROL CENTER</div><h2>دسترسی سریع</h2></div><span className="count-label">فضای تو، با ریتم تو</span></div>
             <div className="quick-grid">
-              {quickLinks.map((item) => <button className="quick-card" key={item.title} onClick={() => item.title === "همه برنامه‌ها" ? goToProducts() : setNotice("این بخش در نسخه‌های بعدی فعال می‌شود.")}>
+              {quickLinks.map((item) => <button className="quick-card" key={item.title} onClick={() => item.title === "همه برنامه‌ها" ? (setActiveNav("مرکز برنامه‌ها"), setNotice("")) : setNotice("این بخش در نسخه‌های بعدی فعال می‌شود.")}>
                 <span className={"quick-icon " + item.tone}>{item.icon}</span><span className="quick-copy"><b>{item.title}</b><small>{item.detail}</small></span><span className="quick-arrow">↗</span>
               </button>)}
             </div>
@@ -139,6 +162,7 @@ export default function App() {
           </section>
 
           <footer className="footer"><span>© NEXORA — ساخته‌شده برای فراتر رفتن</span><span>LOCAL FIRST <b>·</b> PRIVACY BY DESIGN <b>·</b> V 0.2.0</span></footer>
+          </>}
         </div>
       </section>
     </main>
