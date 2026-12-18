@@ -70,7 +70,7 @@ const products: Product[] = [
   { name: "SCULPTA", subtitle: "مجسمه‌سازی دیجیتال و طراحی شخصیت سه‌بعدی", category: "گرافیک و طراحی", mark: "S", tone: "orange", state: "planned" }
 ];
 
-const productIdFor = (name: string) => name.toLocaleLowerCase("en").replace(/\\s+/g, "-");
+const productIdFor = (name: string) => name.toLocaleLowerCase("en").replace(/\s+/g, "-");
 
 const categories = ["همه", "بهره‌وری", "خلاقیت", "رسانه", "داده", "مالی", "آموزش", "ابزارهای سیستم", "امنیت", "زبان", "توسعه‌دهندگان", "ارتباطات", "کسب‌وکار", "اینترنت", "گرافیک و طراحی", "مهندسی"];
 const quickLinks = [
