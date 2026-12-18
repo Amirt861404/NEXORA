@@ -1,19 +1,19 @@
 {
-  "catalog_version": 1,
+  "catalog_version": 2,
   "products": [
     {
-      "product_id": "orvia",
-      "display_name": "ORVIA",
-      "description": "اسناد، نوشتن و نشر",
+      "product_id": "vyra",
+      "display_name": "VYRA",
+      "description": "ارائه، اسلاید و روایت بصری",
       "category": "بهره‌وری",
       "status": "planned",
       "latest_version": null,
       "package": null
     },
     {
-      "product_id": "vyra",
-      "display_name": "VYRA",
-      "description": "ارائه و روایت بصری",
+      "product_id": "orvia",
+      "display_name": "ORVIA",
+      "description": "اسناد، نوشتن، نشر و صفحه‌آرایی",
       "category": "بهره‌وری",
       "status": "planned",
       "latest_version": null,
@@ -31,7 +31,88 @@
     {
       "product_id": "pixora",
       "display_name": "PIXORA",
-      "description": "ویرایش تصویر و طراحی",
+      "description": "ویرایش تصویر و طراحی گرافیک",
+      "category": "خلاقیت",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "movix",
+      "display_name": "MOVIX",
+      "description": "تدوین ویدئو و موشن‌گرافیک",
+      "category": "رسانه",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "qorva",
+      "display_name": "QORVA",
+      "description": "مدیریت پروژه، دیاگرام و گردش کار",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "perva",
+      "display_name": "PERVA",
+      "description": "خواندن، ویرایش و مدیریت PDF",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "fylor",
+      "display_name": "FYLOR",
+      "description": "مدیریت فایل و اسناد",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "notiva",
+      "display_name": "NOTIVA",
+      "description": "یادداشت و مدیریت دانش",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "scano",
+      "display_name": "SCANO",
+      "description": "اسکن و تشخیص متن OCR",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "snapio",
+      "display_name": "SNAPIO",
+      "description": "اسکرین‌شات و ضبط صفحه",
+      "category": "رسانه",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "finora",
+      "display_name": "FINORA",
+      "description": "حسابداری و مدیریت مالی",
+      "category": "مالی",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "vectra",
+      "display_name": "VECTRA",
+      "description": "طراحی برداری و لوگو",
       "category": "خلاقیت",
       "status": "planned",
       "latest_version": null,
@@ -40,17 +121,332 @@
     {
       "product_id": "audira",
       "display_name": "AUDIRA",
-      "description": "ضبط و تدوین صدا",
+      "description": "ضبط، تدوین و میکس صدا",
       "category": "رسانه",
       "status": "planned",
       "latest_version": null,
       "package": null
     },
     {
-      "product_id": "perva",
-      "display_name": "PERVA",
-      "description": "مدیریت و ویرایش PDF",
+      "product_id": "eduvia",
+      "display_name": "EDUVIA",
+      "description": "آموزش و محتوای آموزشی",
+      "category": "آموزش",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "mindora",
+      "display_name": "MINDORA",
+      "description": "نقشه ذهنی و ایده‌پردازی",
       "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "formia",
+      "display_name": "FORMIA",
+      "description": "فرم‌ساز و نظرسنجی",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "archiva",
+      "display_name": "ARCHIVA",
+      "description": "فشرده‌سازی و مدیریت آرشیو",
+      "category": "ابزارهای سیستم",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "vaulta",
+      "display_name": "VAULTA",
+      "description": "مدیریت رمزها و اطلاعات محرمانه",
+      "category": "امنیت",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "lingora",
+      "display_name": "LINGORA",
+      "description": "ترجمه و فرهنگ لغت",
+      "category": "زبان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "clipora",
+      "display_name": "CLIPORA",
+      "description": "مدیریت کلیپ‌بورد",
+      "category": "ابزارهای سیستم",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "modora",
+      "display_name": "MODORA",
+      "description": "طراحی سه‌بعدی و رندر",
+      "category": "خلاقیت",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "dativo",
+      "display_name": "DATIVO",
+      "description": "مدیریت پایگاه داده",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "mailora",
+      "display_name": "MAILORA",
+      "description": "ایمیل و تقویم کاری",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "meetra",
+      "display_name": "MEETRA",
+      "description": "جلسات آنلاین و کنفرانس",
+      "category": "ارتباطات",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "timora",
+      "display_name": "TIMORA",
+      "description": "مدیریت زمان و تمرکز",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-crm",
+      "display_name": "NEXORA CRM",
+      "description": "مدیریت مشتریان و فروش",
+      "category": "کسب‌وکار",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-erp",
+      "display_name": "NEXORA ERP",
+      "description": "مدیریت منابع و فرایندهای سازمانی",
+      "category": "کسب‌وکار",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-shield",
+      "display_name": "NEXORA SHIELD",
+      "description": "امنیت و حفاظت سیستم",
+      "category": "امنیت",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-backup",
+      "display_name": "NEXORA BACKUP",
+      "description": "پشتیبان‌گیری و بازیابی",
+      "category": "ابزارهای سیستم",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-system",
+      "display_name": "NEXORA SYSTEM",
+      "description": "مدیریت و نگهداری سیستم",
+      "category": "ابزارهای سیستم",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-research",
+      "display_name": "NEXORA RESEARCH",
+      "description": "پژوهش و مدیریت منابع علمی",
+      "category": "آموزش",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-browser",
+      "display_name": "NEXORA BROWSER",
+      "description": "مرورگر اینترنت و دستیار وب",
+      "category": "اینترنت",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-code",
+      "display_name": "NEXORA CODE",
+      "description": "محیط برنامه‌نویسی و IDE",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-web",
+      "display_name": "NEXORA WEB",
+      "description": "طراحی و ساخت وب‌سایت",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-library",
+      "display_name": "NEXORA LIBRARY",
+      "description": "کتابخانه دیجیتال و مطالعه کتاب",
+      "category": "آموزش",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-forge",
+      "display_name": "NEXORA FORGE",
+      "description": "Git، مخازن کد و Code Review",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-apiora",
+      "display_name": "NEXORA APIORA",
+      "description": "طراحی و تست API",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-testora",
+      "display_name": "NEXORA TESTORA",
+      "description": "تست نرم‌افزار",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-trace",
+      "display_name": "NEXORA TRACE",
+      "description": "دیباگ، پروفایلینگ و تحلیل عملکرد",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-deploya",
+      "display_name": "NEXORA DEPLOYA",
+      "description": "Build، CI/CD و انتشار",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-containra",
+      "display_name": "NEXORA CONTAINRA",
+      "description": "Docker، کانتینرها و Kubernetes",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-termina",
+      "display_name": "NEXORA TERMINA",
+      "description": "ترمینال حرفه‌ای و SSH",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-docora",
+      "display_name": "NEXORA DOCORA",
+      "description": "مستندسازی کد و API",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-secore",
+      "display_name": "NEXORA SECORE",
+      "description": "امنیت کد و اسکن وابستگی‌ها",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-observa",
+      "display_name": "NEXORA OBSERVA",
+      "description": "مانیتورینگ، Log، Metrics و Tracing",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-builda",
+      "display_name": "NEXORA BUILDA",
+      "description": "ساخت اپلیکیشن با Low-code و No-code",
+      "category": "توسعه‌دهندگان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-lingua",
+      "display_name": "NEXORA LINGUA",
+      "description": "آموزش زبان از پایه تا پیشرفته",
+      "category": "زبان",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-music",
+      "display_name": "NEXORA MUSIC",
+      "description": "پخش و مدیریت کتابخانه موسیقی",
+      "category": "رسانه",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "nexora-video",
+      "display_name": "NEXORA VIDEO",
+      "description": "پخش و مدیریت کتابخانه ویدئو",
+      "category": "رسانه",
       "status": "planned",
       "latest_version": null,
       "package": null
