@@ -100,6 +100,7 @@ fn write_registry(path: &Path, registry: &InstalledRegistry) -> Result<(), Strin
     let mut temp = NamedTempFile::new_in(parent_dir(path)).map_err(|error| error.to_string())?;
     temp.write_all(&bytes).map_err(|error| error.to_string())?;
     temp.persist(path).map_err(|error| error.to_string())?;
+    Ok(())
 }
 
 fn valid_id(value: &str) -> bool {
