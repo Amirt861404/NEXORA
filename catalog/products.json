@@ -1,0 +1,53 @@
+{
+  "catalog_version": 1,
+  "products": [
+    {
+      "product_id": "orvia",
+      "display_name": "ORVIA",
+      "description": "اسناد، نوشتن و نشر",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null
+    },
+    {
+      "product_id": "vyra",
+      "display_name": "VYRA",
+      "description": "ارائه و روایت بصری",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null
+    },
+    {
+      "product_id": "zentiq",
+      "display_name": "ZENTIQ",
+      "description": "صفحات گسترده و تحلیل داده",
+      "category": "داده",
+      "status": "planned",
+      "latest_version": null
+    },
+    {
+      "product_id": "pixora",
+      "display_name": "PIXORA",
+      "description": "ویرایش تصویر و طراحی",
+      "category": "خلاقیت",
+      "status": "planned",
+      "latest_version": null
+    },
+    {
+      "product_id": "audira",
+      "display_name": "AUDIRA",
+      "description": "ضبط و تدوین صدا",
+      "category": "رسانه",
+      "status": "planned",
+      "latest_version": null
+    },
+    {
+      "product_id": "perva",
+      "display_name": "PERVA",
+      "description": "مدیریت و ویرایش PDF",
+      "category": "بهره‌وری",
+      "status": "planned",
+      "latest_version": null
+    }
+  ]
+}
