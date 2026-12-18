@@ -2,8 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use std::{fs, io::{Cursor, Read}, path::{Path, PathBuf}};
+use std::{fs, io::{Cursor, Read, Write}, path::{Path, PathBuf}};
 use tauri::{AppHandle, Manager};
+use tempfile::NamedTempFile;
 
 const PRODUCT_CATALOG: &str = include_str!("../../catalog/products.json");
 const MAX_PACKAGE_BYTES: u64 = 1_073_741_824;
@@ -89,14 +90,16 @@ fn read_registry(path: &Path) -> Result<InstalledRegistry, String> {
     Ok(registry)
 }
 
+fn parent_dir(path: &Path) -> &Path { path.parent().unwrap_or_else(|| Path::new(".")) }
+
 fn write_registry(path: &Path, registry: &InstalledRegistry) -> Result<(), String> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|error| error.to_string())?;
     }
-    let temp = path.with_extension("json.tmp");
     let bytes = serde_json::to_vec_pretty(registry).map_err(|error| error.to_string())?;
-    fs::write(&temp, bytes).map_err(|error| error.to_string())?;
-    fs::rename(&temp, path).map_err(|error| error.to_string())
+    let mut temp = NamedTempFile::new_in(parent_dir(path)).map_err(|error| error.to_string())?;
+    temp.write_all(&bytes).map_err(|error| error.to_string())?;
+    temp.persist(path).map_err(|error| error.to_string())?;
 }
 
 fn valid_id(value: &str) -> bool {
@@ -180,7 +183,8 @@ fn extract_zip_safely(bytes: &[u8], destination: &Path) -> Result<(), String> {
         } else {
             if let Some(parent) = output.parent() { fs::create_dir_all(parent).map_err(|error| error.to_string())?; }
             let mut target = fs::File::create(&output).map_err(|error| error.to_string())?;
-            let mut limited = (&mut file).take(file.size().saturating_add(1));
+            let declared_size = file.size();
+            let mut limited = (&mut file).take(declared_size.saturating_add(1));
             std::io::copy(&mut limited, &mut target).map_err(|error| error.to_string())?;
         }
     }
