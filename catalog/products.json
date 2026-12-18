@@ -1,5 +1,5 @@
 {
-  "catalog_version": 2,
+  "catalog_version": 3,
   "products": [
     {
       "product_id": "vyra",
@@ -447,6 +447,51 @@
       "display_name": "NEXORA VIDEO",
       "description": "پخش و مدیریت کتابخانه ویدئو",
       "category": "رسانه",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "uxora",
+      "display_name": "UXORA",
+      "description": "طراحی رابط و تجربه کاربری، وایرفریم و پروتوتایپ",
+      "category": "گرافیک و طراحی",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "animora",
+      "display_name": "ANIMORA",
+      "description": "انیمیشن دوبعدی، موشن و ریگینگ",
+      "category": "گرافیک و طراحی",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "cadora",
+      "display_name": "CADORA",
+      "description": "طراحی مهندسی و نقشه‌کشی CAD",
+      "category": "مهندسی",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "artora",
+      "display_name": "ARTORA",
+      "description": "نقاشی دیجیتال و تصویرسازی",
+      "category": "گرافیک و طراحی",
+      "status": "planned",
+      "latest_version": null,
+      "package": null
+    },
+    {
+      "product_id": "sculpta",
+      "display_name": "SCULPTA",
+      "description": "مجسمه‌سازی دیجیتال و طراحی شخصیت سه‌بعدی",
+      "category": "گرافیک و طراحی",
       "status": "planned",
       "latest_version": null,
       "package": null
