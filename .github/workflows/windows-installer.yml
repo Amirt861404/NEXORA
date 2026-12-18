@@ -66,6 +66,10 @@ jobs:
         working-directory: products/notiva
         run: npm run build
 
+      - name: Generate NOTIVA Windows and application icons
+        working-directory: products/notiva
+        run: npm run tauri icon src-tauri/icons/icon.svg
+
       - name: Run NOTIVA Rust unit tests
         run: cargo test --manifest-path products/notiva/src-tauri/Cargo.toml
 
