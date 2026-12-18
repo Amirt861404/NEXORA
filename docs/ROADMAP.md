@@ -34,6 +34,18 @@ This roadmap is intentionally milestone-based. Dates and delivery promises will 
 - [ ] Theme and accessibility preferences.
 - [ ] Import/register external applications with clear trust indicators.
 - [ ] Offline-first acceptance tests.
+- [ ] Complete and Modular Edition packaging profiles.
+- [ ] NEXORA APP CENTER catalog UI with truthful install availability states.
+- [ ] Local installed-product registry and package lifecycle.
+
+## Phase 3A — Product distribution foundation
+
+- [ ] Define a versioned product package manifest and release catalog schema.
+- [ ] Build and publish one independently installable product package as a pilot.
+- [ ] Verify package digest and publisher signature before installation.
+- [ ] Add install, update, uninstall, cancellation, and rollback handling.
+- [ ] Generate Complete Edition only from a tested compatibility manifest.
+- [ ] Test offline launch after installation and recovery from interrupted downloads.
 
 ## Phase 4 — First integrated product
 
