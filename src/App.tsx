@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
-type AppCenterData = { catalogVersion: number; products: Array<{ productId: string; displayName: string; status: string; package: null | { version: string } }>; installedProductIds: string[] };
+type AppCenterData = { catalogVersion: number; products: Array<{ productId: string; displayName: string; description: string; category: string; status: string; package: null | { version: string } }>; installedProductIds: string[] };
 
 type Product = {
   name: string;
@@ -13,15 +13,59 @@ type Product = {
 };
 
 const products: Product[] = [
-  { name: "ORVIA", subtitle: "اسناد، نوشتن و نشر", category: "بهره‌وری", mark: "O", tone: "coral", state: "planned" },
-  { name: "VYRA", subtitle: "ارائه و روایت بصری", category: "بهره‌وری", mark: "V", tone: "lime", state: "planned" },
+  { name: "VYRA", subtitle: "ارائه، اسلاید و روایت بصری", category: "بهره‌وری", mark: "V", tone: "coral", state: "planned" },
+  { name: "ORVIA", subtitle: "اسناد، نوشتن، نشر و صفحه‌آرایی", category: "بهره‌وری", mark: "O", tone: "lime", state: "planned" },
   { name: "ZENTIQ", subtitle: "صفحات گسترده و تحلیل داده", category: "داده", mark: "Z", tone: "blue", state: "planned" },
-  { name: "PIXORA", subtitle: "ویرایش تصویر و طراحی", category: "خلاقیت", mark: "P", tone: "pink", state: "planned" },
-  { name: "AUDIRA", subtitle: "ضبط و تدوین صدا", category: "رسانه", mark: "A", tone: "orange", state: "planned" },
-  { name: "PERVA", subtitle: "مدیریت و ویرایش PDF", category: "بهره‌وری", mark: "P", tone: "violet", state: "planned" }
+  { name: "PIXORA", subtitle: "ویرایش تصویر و طراحی گرافیک", category: "خلاقیت", mark: "P", tone: "pink", state: "planned" },
+  { name: "MOVIX", subtitle: "تدوین ویدئو و موشن‌گرافیک", category: "رسانه", mark: "M", tone: "orange", state: "planned" },
+  { name: "QORVA", subtitle: "مدیریت پروژه، دیاگرام و گردش کار", category: "بهره‌وری", mark: "Q", tone: "violet", state: "planned" },
+  { name: "PERVA", subtitle: "خواندن، ویرایش و مدیریت PDF", category: "بهره‌وری", mark: "P", tone: "coral", state: "planned" },
+  { name: "FYLOR", subtitle: "مدیریت فایل و اسناد", category: "بهره‌وری", mark: "F", tone: "lime", state: "planned" },
+  { name: "NOTIVA", subtitle: "یادداشت و مدیریت دانش", category: "بهره‌وری", mark: "N", tone: "blue", state: "planned" },
+  { name: "SCANO", subtitle: "اسکن و تشخیص متن OCR", category: "بهره‌وری", mark: "S", tone: "pink", state: "planned" },
+  { name: "SNAPIO", subtitle: "اسکرین‌شات و ضبط صفحه", category: "رسانه", mark: "S", tone: "orange", state: "planned" },
+  { name: "FINORA", subtitle: "حسابداری و مدیریت مالی", category: "مالی", mark: "F", tone: "violet", state: "planned" },
+  { name: "VECTRA", subtitle: "طراحی برداری و لوگو", category: "خلاقیت", mark: "V", tone: "coral", state: "planned" },
+  { name: "AUDIRA", subtitle: "ضبط، تدوین و میکس صدا", category: "رسانه", mark: "A", tone: "lime", state: "planned" },
+  { name: "EDUVIA", subtitle: "آموزش و محتوای آموزشی", category: "آموزش", mark: "E", tone: "blue", state: "planned" },
+  { name: "MINDORA", subtitle: "نقشه ذهنی و ایده‌پردازی", category: "بهره‌وری", mark: "M", tone: "pink", state: "planned" },
+  { name: "FORMIA", subtitle: "فرم‌ساز و نظرسنجی", category: "بهره‌وری", mark: "F", tone: "orange", state: "planned" },
+  { name: "ARCHIVA", subtitle: "فشرده‌سازی و مدیریت آرشیو", category: "ابزارهای سیستم", mark: "A", tone: "violet", state: "planned" },
+  { name: "VAULTA", subtitle: "مدیریت رمزها و اطلاعات محرمانه", category: "امنیت", mark: "V", tone: "coral", state: "planned" },
+  { name: "LINGORA", subtitle: "ترجمه و فرهنگ لغت", category: "زبان", mark: "L", tone: "lime", state: "planned" },
+  { name: "CLIPORA", subtitle: "مدیریت کلیپ‌بورد", category: "ابزارهای سیستم", mark: "C", tone: "blue", state: "planned" },
+  { name: "MODORA", subtitle: "طراحی سه‌بعدی و رندر", category: "خلاقیت", mark: "M", tone: "pink", state: "planned" },
+  { name: "DATIVO", subtitle: "مدیریت پایگاه داده", category: "توسعه‌دهندگان", mark: "D", tone: "orange", state: "planned" },
+  { name: "MAILORA", subtitle: "ایمیل و تقویم کاری", category: "بهره‌وری", mark: "M", tone: "violet", state: "planned" },
+  { name: "MEETRA", subtitle: "جلسات آنلاین و کنفرانس", category: "ارتباطات", mark: "M", tone: "coral", state: "planned" },
+  { name: "TIMORA", subtitle: "مدیریت زمان و تمرکز", category: "بهره‌وری", mark: "T", tone: "lime", state: "planned" },
+  { name: "NEXORA CRM", subtitle: "مدیریت مشتریان و فروش", category: "کسب‌وکار", mark: "N", tone: "blue", state: "planned" },
+  { name: "NEXORA ERP", subtitle: "مدیریت منابع و فرایندهای سازمانی", category: "کسب‌وکار", mark: "N", tone: "pink", state: "planned" },
+  { name: "NEXORA SHIELD", subtitle: "امنیت و حفاظت سیستم", category: "امنیت", mark: "N", tone: "orange", state: "planned" },
+  { name: "NEXORA BACKUP", subtitle: "پشتیبان‌گیری و بازیابی", category: "ابزارهای سیستم", mark: "N", tone: "violet", state: "planned" },
+  { name: "NEXORA SYSTEM", subtitle: "مدیریت و نگهداری سیستم", category: "ابزارهای سیستم", mark: "N", tone: "coral", state: "planned" },
+  { name: "NEXORA RESEARCH", subtitle: "پژوهش و مدیریت منابع علمی", category: "آموزش", mark: "N", tone: "lime", state: "planned" },
+  { name: "NEXORA BROWSER", subtitle: "مرورگر اینترنت و دستیار وب", category: "اینترنت", mark: "N", tone: "blue", state: "planned" },
+  { name: "NEXORA CODE", subtitle: "محیط برنامه‌نویسی و IDE", category: "توسعه‌دهندگان", mark: "N", tone: "pink", state: "planned" },
+  { name: "NEXORA WEB", subtitle: "طراحی و ساخت وب‌سایت", category: "توسعه‌دهندگان", mark: "N", tone: "orange", state: "planned" },
+  { name: "NEXORA LIBRARY", subtitle: "کتابخانه دیجیتال و مطالعه کتاب", category: "آموزش", mark: "N", tone: "violet", state: "planned" },
+  { name: "NEXORA FORGE", subtitle: "Git، مخازن کد و Code Review", category: "توسعه‌دهندگان", mark: "N", tone: "coral", state: "planned" },
+  { name: "NEXORA APIORA", subtitle: "طراحی و تست API", category: "توسعه‌دهندگان", mark: "N", tone: "lime", state: "planned" },
+  { name: "NEXORA TESTORA", subtitle: "تست نرم‌افزار", category: "توسعه‌دهندگان", mark: "N", tone: "blue", state: "planned" },
+  { name: "NEXORA TRACE", subtitle: "دیباگ، پروفایلینگ و تحلیل عملکرد", category: "توسعه‌دهندگان", mark: "N", tone: "pink", state: "planned" },
+  { name: "NEXORA DEPLOYA", subtitle: "Build، CI/CD و انتشار", category: "توسعه‌دهندگان", mark: "N", tone: "orange", state: "planned" },
+  { name: "NEXORA CONTAINRA", subtitle: "Docker، کانتینرها و Kubernetes", category: "توسعه‌دهندگان", mark: "N", tone: "violet", state: "planned" },
+  { name: "NEXORA TERMINA", subtitle: "ترمینال حرفه‌ای و SSH", category: "توسعه‌دهندگان", mark: "N", tone: "coral", state: "planned" },
+  { name: "NEXORA DOCORA", subtitle: "مستندسازی کد و API", category: "توسعه‌دهندگان", mark: "N", tone: "lime", state: "planned" },
+  { name: "NEXORA SECORE", subtitle: "امنیت کد و اسکن وابستگی‌ها", category: "توسعه‌دهندگان", mark: "N", tone: "blue", state: "planned" },
+  { name: "NEXORA OBSERVA", subtitle: "مانیتورینگ، Log، Metrics و Tracing", category: "توسعه‌دهندگان", mark: "N", tone: "pink", state: "planned" },
+  { name: "NEXORA BUILDA", subtitle: "ساخت اپلیکیشن با Low-code و No-code", category: "توسعه‌دهندگان", mark: "N", tone: "orange", state: "planned" },
+  { name: "NEXORA LINGUA", subtitle: "آموزش زبان از پایه تا پیشرفته", category: "زبان", mark: "N", tone: "violet", state: "planned" },
+  { name: "NEXORA MUSIC", subtitle: "پخش و مدیریت کتابخانه موسیقی", category: "رسانه", mark: "N", tone: "coral", state: "planned" },
+  { name: "NEXORA VIDEO", subtitle: "پخش و مدیریت کتابخانه ویدئو", category: "رسانه", mark: "N", tone: "lime", state: "planned" }
 ];
 
-const categories = ["همه", "بهره‌وری", "خلاقیت", "رسانه", "داده"];
+const categories = ["همه", "بهره‌وری", "خلاقیت", "رسانه", "داده", "مالی", "آموزش", "ابزارهای سیستم", "امنیت", "زبان", "توسعه‌دهندگان", "ارتباطات", "کسب‌وکار", "اینترنت"];
 const quickLinks = [
   { title: "همه برنامه‌ها", detail: "مرور محصولات اکوسیستم", icon: "▦", tone: "plum" },
   { title: "NEXORA INTELLIGENCE", detail: "مرکز هوش مصنوعی محلی", icon: "✳", tone: "green" },
@@ -104,12 +148,12 @@ export default function App() {
                   <span className="edition-radio">{edition === "complete" ? "●" : "○"}</span><span className="edition-tag">FULL EXPERIENCE</span><h3>Complete Edition</h3><p>برای دریافت مجموعه کامل برنامه‌های سازگار نکسورا در یک فرایند نصب واحد.</p><b>مجموعه کامل محصولات</b>
                 </button>
               </div>
-              <div className="catalog-heading"><div><div className="eyebrow">EXPLORE PRODUCTS</div><h2>کاتالوگ برنامه‌ها</h2></div><span className="catalog-state"><i/> کاتالوگ نمایشی · بسته‌ها هنوز منتشر نشده‌اند</span></div>
+              <div className="catalog-heading"><div><div className="eyebrow">EXPLORE PRODUCTS</div><h2>کاتالوگ برنامه‌ها</h2></div><span className="catalog-state"><i/> ۵۰ محصول ثبت‌شده · انتشار بسته‌ها مرحله‌ای خواهد بود</span></div>
               <div className="registry-status" role="status">{appCenterData ? `رجیستری محلی آماده است · ${appCenterData.installedProductIds.length} برنامه ثبت‌شده · کاتالوگ ${appCenterData.catalogVersion}` : registryError || "در حال خواندن رجیستری محلی..."}</div>
               <div className="catalog-grid">
                 {products.map((product) => <article className="catalog-card" key={product.name}><div className="catalog-card-top"><div className={"product-mark " + product.tone}>{product.mark}</div><span className="catalog-category">{product.category}</span></div><h3>{product.name}</h3><p>{product.subtitle}</p><div className="catalog-card-bottom"><span className="package-unavailable">{appCenterData?.installedProductIds.includes(product.name.toLowerCase()) ? "نصب‌شده" : appCenterData?.products.find((entry) => entry.productId === product.name.toLowerCase())?.package ? "بسته آماده نصب" : "بسته نصب منتشر نشده"}</span><button className={appCenterData?.installedProductIds.includes(product.name.toLowerCase()) ? "registry-action" : ""} disabled={!appCenterData?.installedProductIds.includes(product.name.toLowerCase()) && !appCenterData?.products.find((entry) => entry.productId === product.name.toLowerCase())?.package} onClick={() => { const id = product.name.toLowerCase(); const action = appCenterData?.installedProductIds.includes(id) ? "uninstall_product" : "install_product"; invoke<string>(action, { productId: id }).then(() => invoke<AppCenterData>("get_app_center_data")).then(setAppCenterData).catch((error: unknown) => setRegistryError(String(error))); }}>{appCenterData?.installedProductIds.includes(product.name.toLowerCase()) ? "حذف نصب" : appCenterData?.products.find((entry) => entry.productId === product.name.toLowerCase())?.package ? "نصب" : "به‌زودی"}</button></div></article>)}
               </div>
-              <div className="distribution-note"><b>چرا هنوز نصب فعال نیست؟</b><span>برای نصب واقعی، هر محصول به بسته مستقل، نسخه سازگار و فایل انتشار معتبر نیاز دارد. این بخش اکنون رابط اولیه و انتخاب Edition را نشان می‌دهد؛ دانلود و نصب خودکار هنوز پیاده‌سازی نشده است.</span></div>
+              <div className="distribution-note"><b>چرا هنوز نصب فعال نیست؟</b><span>برای نصب واقعی، هر محصول به بسته مستقل، نسخه سازگار و فایل انتشار معتبر نیاز دارد. زیرساخت نصب در NEXORA ONE پیاده‌سازی شده است؛ تا زمانی که بسته واقعی و قابل‌راستی‌آزمایی هر محصول منتشر نشود، دکمه نصب آن غیرفعال می‌ماند.</span></div>
             </section>
           ) : <>
           <section className="welcome">
