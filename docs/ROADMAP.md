@@ -36,7 +36,7 @@ This roadmap is intentionally milestone-based. Dates and delivery promises will 
 - [ ] Offline-first acceptance tests.
 - [ ] Complete and Modular Edition packaging profiles.
 - [x] NEXORA APP CENTER catalog UI with truthful install availability states.
-- [x] Add all 50 approved NEXORA products to the bundled catalog and launcher product directory (planned status; no packages published yet).
+- [x] Add all 55 approved NEXORA products, including UXORA, ANIMORA, CADORA, ARTORA, and SCULPTA, to the bundled catalog and launcher product directory (planned status; no packages published yet).
 - [x] Local installed-product registry and initial install/uninstall package lifecycle (ZIP + SHA-256; release signing and rollback remain open).
 
 ## Phase 3A — Product distribution foundation
