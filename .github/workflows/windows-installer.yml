@@ -68,7 +68,15 @@ jobs:
 
       - name: Generate NOTIVA Windows and application icons
         working-directory: products/notiva
-        run: npm run tauri icon src-tauri/icons/icon.svg
+        shell: pwsh
+        run: |
+          npx tauri icon src-tauri/icons/icon.svg --output src-tauri/icons
+          if (-not (Test-Path "src-tauri/icons/icon.ico")) {
+            throw "NOTIVA icon generation did not create src-tauri/icons/icon.ico"
+          }
+          if (-not (Test-Path "src-tauri/icons/128x128.png")) {
+            throw "NOTIVA icon generation did not create src-tauri/icons/128x128.png"
+          }
 
       - name: Run NOTIVA Rust unit tests
         run: cargo test --manifest-path products/notiva/src-tauri/Cargo.toml
