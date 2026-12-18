@@ -188,6 +188,7 @@ fn append_manifest_field(message: &mut Vec<u8>, value: &str) {
 
 fn package_manifest_message(product_id: &str, release: &PackageRelease) -> Vec<u8> {
     let mut message = Vec::new();
+    let size_bytes = release.size_bytes.to_string();
     let fields = [
         "NEXORA-PACKAGE-MANIFEST-V1",
         product_id,
@@ -196,7 +197,7 @@ fn package_manifest_message(product_id: &str, release: &PackageRelease) -> Vec<u
         release.architecture.as_str(),
         release.download_url.as_str(),
         release.sha256.as_str(),
-        release.size_bytes.to_string().as_str(),
+        size_bytes.as_str(),
         release.min_core_version.as_str(),
         release.archive_format.as_str(),
     ];
