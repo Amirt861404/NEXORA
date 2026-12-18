@@ -27,11 +27,14 @@ struct PackageRelease {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct ProductEntry {
+    #[serde(alias = "product_id")]
     product_id: String,
+    #[serde(alias = "display_name")]
     display_name: String,
     description: String,
     category: String,
     status: String,
+    #[serde(alias = "latest_version")]
     latest_version: Option<String>,
     #[serde(default)]
     package: Option<PackageRelease>,
