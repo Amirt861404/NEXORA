@@ -1,4 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { invoke } from "@tauri-apps/api/core";
+
+type AppCenterData = { catalogVersion: number; products: Array<{ productId: string; displayName: string; status: string }>; installedProductIds: string[] };
 
 type Product = {
   name: string;
@@ -33,6 +36,14 @@ export default function App() {
   const [activeNav, setActiveNav] = useState("خانه");
   const [notice, setNotice] = useState("");
   const [edition, setEdition] = useState<"modular" | "complete">("modular");
+  const [appCenterData, setAppCenterData] = useState<AppCenterData | null>(null);
+  const [registryError, setRegistryError] = useState("");
+
+  useEffect(() => {
+    invoke<AppCenterData>("get_app_center_data")
+      .then(setAppCenterData)
+      .catch(() => setRegistryError("رجیستری محلی فقط در نسخه دسکتاپ قابل دسترسی است."));
+  }, []);
 
   const filtered = useMemo(() => products.filter((product) => {
     const matchesCategory = category === "همه" || product.category === category;
@@ -94,6 +105,7 @@ export default function App() {
                 </button>
               </div>
               <div className="catalog-heading"><div><div className="eyebrow">EXPLORE PRODUCTS</div><h2>کاتالوگ برنامه‌ها</h2></div><span className="catalog-state"><i/> کاتالوگ نمایشی · بسته‌ها هنوز منتشر نشده‌اند</span></div>
+              <div className="registry-status" role="status">{appCenterData ? `رجیستری محلی آماده است · ${appCenterData.installedProductIds.length} برنامه ثبت‌شده · کاتالوگ ${appCenterData.catalogVersion}` : registryError || "در حال خواندن رجیستری محلی..."}</div>
               <div className="catalog-grid">
                 {products.map((product) => <article className="catalog-card" key={product.name}><div className="catalog-card-top"><div className={"product-mark " + product.tone}>{product.mark}</div><span className="catalog-category">{product.category}</span></div><h3>{product.name}</h3><p>{product.subtitle}</p><div className="catalog-card-bottom"><span className="package-unavailable">بسته نصب منتشر نشده</span><button disabled title="پس از انتشار بسته مستقل فعال می‌شود">به‌زودی</button></div></article>)}
               </div>
