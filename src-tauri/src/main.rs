@@ -1,7 +1,10 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+use base64::{engine::general_purpose::STANDARD as BASE64, Engine as _};
+use ed25519_dalek::{Signature, Verifier, VerifyingKey};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
+use std::collections::HashMap;
 use std::{fs, io::{Cursor, Read, Write}, path::{Path, PathBuf}};
 use tauri::{AppHandle, Manager};
 use tempfile::NamedTempFile;
@@ -22,6 +25,10 @@ struct PackageRelease {
     size_bytes: u64,
     min_core_version: String,
     archive_format: String,
+    #[serde(default)]
+    signature: Option<String>,
+    #[serde(default)]
+    signing_key_id: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -172,6 +179,60 @@ fn verify_release(release: &PackageRelease) -> Result<reqwest::Url, String> {
     Ok(url)
 }
 
+
+fn append_manifest_field(message: &mut Vec<u8>, value: &str) {
+    let bytes = value.as_bytes();
+    message.extend_from_slice(&(bytes.len() as u64).to_be_bytes());
+    message.extend_from_slice(bytes);
+}
+
+fn package_manifest_message(product_id: &str, release: &PackageRelease) -> Vec<u8> {
+    let mut message = Vec::new();
+    let fields = [
+        "NEXORA-PACKAGE-MANIFEST-V1",
+        product_id,
+        release.version.as_str(),
+        release.platform.as_str(),
+        release.architecture.as_str(),
+        release.download_url.as_str(),
+        release.sha256.as_str(),
+        release.size_bytes.to_string().as_str(),
+        release.min_core_version.as_str(),
+        release.archive_format.as_str(),
+    ];
+    for field in fields {
+        append_manifest_field(&mut message, field);
+    }
+    message
+}
+
+// Production trust is intentionally empty until a public key has been provisioned
+// through a reviewed key-lifecycle change. Never add a test key here.
+fn trusted_signing_keys() -> HashMap<String, VerifyingKey> {
+    HashMap::new()
+}
+
+fn verify_package_signature(
+    product_id: &str,
+    release: &PackageRelease,
+    trusted_keys: &HashMap<String, VerifyingKey>,
+) -> Result<(), String> {
+    let key_id = release.signing_key_id.as_deref()
+        .filter(|value| !value.trim().is_empty())
+        .ok_or("Package publisher key ID is missing")?;
+    let encoded = release.signature.as_deref()
+        .filter(|value| !value.trim().is_empty())
+        .ok_or("Package publisher signature is missing")?;
+    let key = trusted_keys.get(key_id)
+        .ok_or("Package publisher key is unknown or revoked")?;
+    let signature_bytes = BASE64.decode(encoded)
+        .map_err(|_| "Package publisher signature encoding is malformed")?;
+    let signature = Signature::from_slice(&signature_bytes)
+        .map_err(|_| "Package publisher signature has an invalid length")?;
+    key.verify(&package_manifest_message(product_id, release), &signature)
+        .map_err(|_| "Package publisher signature verification failed".into())
+}
+
 fn extract_zip_safely(bytes: &[u8], destination: &Path) -> Result<(), String> {
     let mut archive = zip::ZipArchive::new(Cursor::new(bytes))
         .map_err(|error| format!("Invalid ZIP package: {error}"))?;
@@ -214,6 +275,8 @@ async fn install_product(app: AppHandle, product_id: String) -> Result<String, S
         return Err("This package is not compatible with the current operating system or architecture".into());
     }
     let url = verify_release(release)?;
+    verify_package_signature(&product_id, release, &trusted_signing_keys())?;
+    // Publisher authentication is checked before any network request.
     // Validate every redirect before following it; checking only the final URL is too late.
     let client = reqwest::Client::builder()
         .redirect(reqwest::redirect::Policy::custom(|attempt| {
@@ -307,7 +370,41 @@ mod tests {
             size_bytes: 1024,
             min_core_version: "0.1.0".into(),
             archive_format: "zip".into(),
+            signature: None,
+            signing_key_id: None,
         }
+    }
+
+
+    #[test]
+    fn publisher_signature_accepts_only_trusted_untampered_manifests() {
+        use ed25519_dalek::{Signer, SigningKey};
+        let signing_key = SigningKey::from_bytes(&[7u8; 32]);
+        let verifying_key = signing_key.verifying_key();
+        let mut trusted = HashMap::new();
+        trusted.insert("test-key-1".to_string(), verifying_key);
+
+        let mut signed = release();
+        signed.signing_key_id = Some("test-key-1".into());
+        let message = package_manifest_message("notiva", &signed);
+        signed.signature = Some(BASE64.encode(signing_key.sign(&message).to_bytes()));
+        assert!(verify_package_signature("notiva", &signed, &trusted).is_ok());
+
+        let mut tampered = signed.clone();
+        tampered.download_url.push_str("?changed=1");
+        assert!(verify_package_signature("notiva", &tampered, &trusted).is_err());
+
+        let mut unknown = signed.clone();
+        unknown.signing_key_id = Some("unknown-key".into());
+        assert!(verify_package_signature("notiva", &unknown, &trusted).is_err());
+
+        let mut missing = signed.clone();
+        missing.signature = None;
+        assert!(verify_package_signature("notiva", &missing, &trusted).is_err());
+
+        let mut malformed = signed;
+        malformed.signature = Some("not-base64!".into());
+        assert!(verify_package_signature("notiva", &malformed, &trusted).is_err());
     }
 
     #[test]
