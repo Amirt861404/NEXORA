@@ -1,10 +1,27 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use serde::{Deserialize, Serialize};
-use std::{fs, path::PathBuf};
+use sha2::{Digest, Sha256};
+use std::{fs, io::{Cursor, Read}, path::{Path, PathBuf}};
 use tauri::{AppHandle, Manager};
 
 const PRODUCT_CATALOG: &str = include_str!("../../catalog/products.json");
+const MAX_PACKAGE_BYTES: u64 = 1_073_741_824;
+const MAX_EXPANDED_BYTES: u64 = 2_147_483_648;
+const MAX_ARCHIVE_FILES: usize = 20_000;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct PackageRelease {
+    version: String,
+    platform: String,
+    architecture: String,
+    download_url: String,
+    sha256: String,
+    size_bytes: u64,
+    min_core_version: String,
+    archive_format: String,
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -15,6 +32,8 @@ struct ProductEntry {
     category: String,
     status: String,
     latest_version: Option<String>,
+    #[serde(default)]
+    package: Option<PackageRelease>,
 }
 
 #[derive(Debug, Serialize)]
@@ -46,46 +65,203 @@ fn registry_path(app: &AppHandle) -> Result<PathBuf, String> {
     Ok(path)
 }
 
-fn read_or_initialize_registry(path: &PathBuf) -> Result<InstalledRegistry, String> {
+fn product_root(app: &AppHandle) -> Result<PathBuf, String> {
+    let mut path = app.path().app_data_dir().map_err(|error| error.to_string())?;
+    path.push("products");
+    Ok(path)
+}
+
+fn read_registry(path: &Path) -> Result<InstalledRegistry, String> {
     if !path.exists() {
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent).map_err(|error| error.to_string())?;
         }
-        let initial = InstalledRegistry {
-            schema_version: 1,
-            installed_products: Vec::new(),
-        };
-        let serialized = serde_json::to_vec_pretty(&initial).map_err(|error| error.to_string())?;
-        fs::write(path, serialized).map_err(|error| error.to_string())?;
+        let initial = InstalledRegistry { schema_version: 1, installed_products: Vec::new() };
+        write_registry(path, &initial)?;
         return Ok(initial);
     }
-
     let contents = fs::read_to_string(path).map_err(|error| error.to_string())?;
-    serde_json::from_str(&contents).map_err(|error| format!("Local product registry is invalid: {error}"))
+    let registry: InstalledRegistry = serde_json::from_str(&contents)
+        .map_err(|error| format!("Local product registry is invalid: {error}"))?;
+    if registry.schema_version != 1 {
+        return Err("Unsupported local registry version".into());
+    }
+    Ok(registry)
+}
+
+fn write_registry(path: &Path, registry: &InstalledRegistry) -> Result<(), String> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent).map_err(|error| error.to_string())?;
+    }
+    let temp = path.with_extension("json.tmp");
+    let bytes = serde_json::to_vec_pretty(registry).map_err(|error| error.to_string())?;
+    fs::write(&temp, bytes).map_err(|error| error.to_string())?;
+    fs::rename(&temp, path).map_err(|error| error.to_string())
+}
+
+fn valid_id(value: &str) -> bool {
+    !value.is_empty() && value.len() <= 64 &&
+        value.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+}
+
+fn valid_version(value: &str) -> bool {
+    !value.is_empty() && value.len() <= 64 &&
+        value.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-' || c == '+')
+}
+
+fn catalog() -> Result<(u32, Vec<ProductEntry>), String> {
+    #[derive(Deserialize)]
+    struct CatalogFile { catalog_version: u32, products: Vec<ProductEntry> }
+    let parsed: CatalogFile = serde_json::from_str(PRODUCT_CATALOG)
+        .map_err(|error| format!("Bundled product catalog is invalid: {error}"))?;
+    Ok((parsed.catalog_version, parsed.products))
 }
 
 #[tauri::command]
 fn get_app_center_data(app: AppHandle) -> Result<AppCenterData, String> {
-    #[derive(Deserialize)]
-    struct CatalogFile {
-        catalog_version: u32,
-        products: Vec<ProductEntry>,
-    }
-
-    let catalog: CatalogFile = serde_json::from_str(PRODUCT_CATALOG)
-        .map_err(|error| format!("Bundled product catalog is invalid: {error}"))?;
-    let registry = read_or_initialize_registry(&registry_path(&app)?)?;
-
+    let (catalog_version, products) = catalog()?;
+    let registry = read_registry(&registry_path(&app)?)?;
     Ok(AppCenterData {
-        catalog_version: catalog.catalog_version,
-        products: catalog.products,
+        catalog_version,
+        products,
         installed_product_ids: registry.installed_products.into_iter().map(|item| item.product_id).collect(),
     })
 }
 
+fn current_platform() -> &'static str {
+    if cfg!(target_os = "windows") { "windows" }
+    else if cfg!(target_os = "macos") { "macos" }
+    else { "linux" }
+}
+
+fn current_architecture() -> &'static str {
+    if cfg!(target_arch = "x86_64") { "x86_64" }
+    else if cfg!(target_arch = "aarch64") { "aarch64" }
+    else { "unsupported" }
+}
+
+fn verify_release(release: &PackageRelease) -> Result<reqwest::Url, String> {
+    if release.archive_format != "zip" { return Err("Only ZIP packages are currently supported".into()); }
+    if !valid_version(&release.version) { return Err("Invalid package version".into()); }
+    if release.size_bytes == 0 || release.size_bytes > MAX_PACKAGE_BYTES {
+        return Err("Package size is outside the permitted limit".into());
+    }
+    if release.sha256.len() != 64 || !release.sha256.chars().all(|c| c.is_ascii_hexdigit()) {
+        return Err("Invalid SHA-256 value in catalog".into());
+    }
+    let url = reqwest::Url::parse(&release.download_url).map_err(|_| "Invalid package URL")?;
+    let host = url.host_str().unwrap_or_default();
+    let trusted = ["github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"];
+    if url.scheme() != "https" || !trusted.iter().any(|allowed| host == *allowed) {
+        return Err("Package URL is not on an approved HTTPS host".into());
+    }
+    Ok(url)
+}
+
+fn extract_zip_safely(bytes: &[u8], destination: &Path) -> Result<(), String> {
+    let mut archive = zip::ZipArchive::new(Cursor::new(bytes))
+        .map_err(|error| format!("Invalid ZIP package: {error}"))?;
+    if archive.len() > MAX_ARCHIVE_FILES { return Err("Package contains too many files".into()); }
+    let root = destination.canonicalize().map_err(|error| error.to_string())?;
+    let mut expanded = 0u64;
+
+    for index in 0..archive.len() {
+        let mut file = archive.by_index(index).map_err(|error| error.to_string())?;
+        let relative = file.enclosed_name().ok_or("Archive contains an unsafe path")?.to_path_buf();
+        if file.unix_mode().map(|mode| mode & 0o170000 == 0o120000).unwrap_or(false) {
+            return Err("Symbolic links are not allowed in packages".into());
+        }
+        expanded = expanded.saturating_add(file.size());
+        if expanded > MAX_EXPANDED_BYTES { return Err("Expanded package exceeds the size limit".into()); }
+        let output = destination.join(relative);
+        if !output.starts_with(&root) { return Err("Archive path escaped the installation directory".into()); }
+        if file.is_dir() {
+            fs::create_dir_all(&output).map_err(|error| error.to_string())?;
+        } else {
+            if let Some(parent) = output.parent() { fs::create_dir_all(parent).map_err(|error| error.to_string())?; }
+            let mut target = fs::File::create(&output).map_err(|error| error.to_string())?;
+            let mut limited = (&mut file).take(file.size().saturating_add(1));
+            std::io::copy(&mut limited, &mut target).map_err(|error| error.to_string())?;
+        }
+    }
+    Ok(())
+}
+
+#[tauri::command]
+async fn install_product(app: AppHandle, product_id: String) -> Result<String, String> {
+    if !valid_id(&product_id) { return Err("Invalid product identifier".into()); }
+    let (_, products) = catalog()?;
+    let product = products.iter().find(|item| item.product_id == product_id)
+        .ok_or("Product is not present in the trusted catalog")?;
+    let release = product.package.as_ref().ok_or("No installable release has been published for this product yet")?;
+    if release.platform != current_platform() || release.architecture != current_architecture() {
+        return Err("This package is not compatible with the current operating system or architecture".into());
+    }
+    let url = verify_release(release)?;
+    let response = reqwest::Client::new().get(url).send().await.map_err(|error| error.to_string())?;
+    if !response.status().is_success() { return Err(format!("Package download failed: HTTP {}", response.status())); }
+    let final_host = response.url().host_str().unwrap_or_default();
+    if !["github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"].contains(&final_host) {
+        return Err("Package redirect left the approved download hosts".into());
+    }
+    if response.content_length().map(|size| size > MAX_PACKAGE_BYTES).unwrap_or(false) {
+        return Err("Downloaded package exceeds the size limit".into());
+    }
+    let bytes = response.bytes().await.map_err(|error| error.to_string())?;
+    if bytes.len() as u64 != release.size_bytes { return Err("Downloaded package size does not match the catalog".into()); }
+    let digest = format!("{:x}", Sha256::digest(&bytes));
+    if !digest.eq_ignore_ascii_case(&release.sha256) { return Err("Package SHA-256 verification failed".into()); }
+
+    let root = product_root(&app)?;
+    fs::create_dir_all(&root).map_err(|error| error.to_string())?;
+    let staging = root.join(format!(".staging-{}-{}", product_id, release.version));
+    let destination = root.join(&product_id).join(&release.version);
+    if staging.exists() { fs::remove_dir_all(&staging).map_err(|error| error.to_string())?; }
+    if destination.exists() { return Err("This product version is already installed".into()); }
+    fs::create_dir_all(&staging).map_err(|error| error.to_string())?;
+    if let Err(error) = extract_zip_safely(&bytes, &staging) {
+        let _ = fs::remove_dir_all(&staging);
+        return Err(error);
+    }
+    if let Some(parent) = destination.parent() { fs::create_dir_all(parent).map_err(|error| error.to_string())?; }
+    fs::rename(&staging, &destination).map_err(|error| error.to_string())?;
+
+    let registry_file = registry_path(&app)?;
+    let mut registry = read_registry(&registry_file)?;
+    registry.installed_products.retain(|item| item.product_id != product_id);
+    registry.installed_products.push(InstalledProduct {
+        product_id: product_id.clone(),
+        version: release.version.clone(),
+        install_path: destination.to_string_lossy().to_string(),
+    });
+    if let Err(error) = write_registry(&registry_file, &registry) {
+        let _ = fs::remove_dir_all(&destination);
+        return Err(error);
+    }
+    Ok(format!("{} {} installed", product.display_name, release.version))
+}
+
+#[tauri::command]
+fn uninstall_product(app: AppHandle, product_id: String) -> Result<String, String> {
+    if !valid_id(&product_id) { return Err("Invalid product identifier".into()); }
+    let registry_file = registry_path(&app)?;
+    let mut registry = read_registry(&registry_file)?;
+    let installed = registry.installed_products.iter().find(|item| item.product_id == product_id)
+        .ok_or("Product is not registered as installed")?.clone();
+    let root = product_root(&app)?.canonicalize().map_err(|error| error.to_string())?;
+    let candidate = PathBuf::from(&installed.install_path).canonicalize().map_err(|error| error.to_string())?;
+    if !candidate.starts_with(&root) || candidate == root {
+        return Err("Registered installation path is outside the managed product directory".into());
+    }
+    fs::remove_dir_all(&candidate).map_err(|error| error.to_string())?;
+    registry.installed_products.retain(|item| item.product_id != product_id);
+    write_registry(&registry_file, &registry)?;
+    Ok(format!("{} uninstalled", product_id))
+}
+
 fn main() {
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![get_app_center_data])
+        .invoke_handler(tauri::generate_handler![get_app_center_data, install_product, uninstall_product])
         .run(tauri::generate_context!())
         .expect("error while running NEXORA ONE");
 }
