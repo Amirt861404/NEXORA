@@ -184,6 +184,7 @@ fn extract_zip_safely(bytes: &[u8], destination: &Path) -> Result<(), String> {
         } else {
             if let Some(parent) = output.parent() { fs::create_dir_all(parent).map_err(|error| error.to_string())?; }
             let mut target = fs::File::create(&output).map_err(|error| error.to_string())?;
+            // Read metadata before taking the mutable borrow of the ZIP entry.
             let declared_size = file.size();
             let mut limited = (&mut file).take(declared_size.saturating_add(1));
             std::io::copy(&mut limited, &mut target).map_err(|error| error.to_string())?;
