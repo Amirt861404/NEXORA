@@ -62,10 +62,15 @@ const products: Product[] = [
   { name: "NEXORA BUILDA", subtitle: "ساخت اپلیکیشن با Low-code و No-code", category: "توسعه‌دهندگان", mark: "N", tone: "orange", state: "planned" },
   { name: "NEXORA LINGUA", subtitle: "آموزش زبان از پایه تا پیشرفته", category: "زبان", mark: "N", tone: "violet", state: "planned" },
   { name: "NEXORA MUSIC", subtitle: "پخش و مدیریت کتابخانه موسیقی", category: "رسانه", mark: "N", tone: "coral", state: "planned" },
-  { name: "NEXORA VIDEO", subtitle: "پخش و مدیریت کتابخانه ویدئو", category: "رسانه", mark: "N", tone: "lime", state: "planned" }
+  { name: "NEXORA VIDEO", subtitle: "پخش و مدیریت کتابخانه ویدئو", category: "رسانه", mark: "N", tone: "lime", state: "planned" } ,
+  { name: "UXORA", subtitle: "طراحی رابط و تجربه کاربری، وایرفریم و پروتوتایپ", category: "گرافیک و طراحی", mark: "U", tone: "coral", state: "planned" },
+  { name: "ANIMORA", subtitle: "انیمیشن دوبعدی، موشن و ریگینگ", category: "گرافیک و طراحی", mark: "A", tone: "lime", state: "planned" },
+  { name: "CADORA", subtitle: "طراحی مهندسی و نقشه‌کشی CAD", category: "مهندسی", mark: "C", tone: "blue", state: "planned" },
+  { name: "ARTORA", subtitle: "نقاشی دیجیتال و تصویرسازی", category: "گرافیک و طراحی", mark: "A", tone: "pink", state: "planned" },
+  { name: "SCULPTA", subtitle: "مجسمه‌سازی دیجیتال و طراحی شخصیت سه‌بعدی", category: "گرافیک و طراحی", mark: "S", tone: "orange", state: "planned" }
 ];
 
-const categories = ["همه", "بهره‌وری", "خلاقیت", "رسانه", "داده", "مالی", "آموزش", "ابزارهای سیستم", "امنیت", "زبان", "توسعه‌دهندگان", "ارتباطات", "کسب‌وکار", "اینترنت"];
+const categories = ["همه", "بهره‌وری", "خلاقیت", "رسانه", "داده", "مالی", "آموزش", "ابزارهای سیستم", "امنیت", "زبان", "توسعه‌دهندگان", "ارتباطات", "کسب‌وکار", "اینترنت", "گرافیک و طراحی", "مهندسی"];
 const quickLinks = [
   { title: "همه برنامه‌ها", detail: "مرور محصولات اکوسیستم", icon: "▦", tone: "plum" },
   { title: "NEXORA INTELLIGENCE", detail: "مرکز هوش مصنوعی محلی", icon: "✳", tone: "green" },
