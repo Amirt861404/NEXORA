@@ -58,6 +58,21 @@ jobs:
       - name: Build Windows installers
         run: npm run tauri build
 
+      - name: Install NOTIVA JavaScript dependencies
+        working-directory: products/notiva
+        run: npm install
+
+      - name: Build NOTIVA frontend
+        working-directory: products/notiva
+        run: npm run build
+
+      - name: Run NOTIVA Rust unit tests
+        run: cargo test --manifest-path products/notiva/src-tauri/Cargo.toml
+
+      - name: Build NOTIVA Windows installers
+        working-directory: products/notiva
+        run: npm run tauri build
+
       - name: Upload Windows installers
         uses: actions/upload-artifact@v4
         with:
@@ -65,5 +80,7 @@ jobs:
           path: |
             src-tauri/target/release/bundle/msi/*.msi
             src-tauri/target/release/bundle/nsis/*.exe
+            products/notiva/src-tauri/target/release/bundle/msi/*.msi
+            products/notiva/src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
           retention-days: 14
