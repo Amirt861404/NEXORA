@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: nexora-windows-installer-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-windows:
     name: Build NEXORA ONE for Windows
