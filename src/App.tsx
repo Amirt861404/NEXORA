@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 
-type AppCenterData = { catalogVersion: number; products: Array<{ productId: string; displayName: string; status: string }>; installedProductIds: string[] };
+type AppCenterData = { catalogVersion: number; products: Array<{ productId: string; displayName: string; status: string; package: null | { version: string } }>; installedProductIds: string[] };
 
 type Product = {
   name: string;
@@ -107,7 +107,7 @@ export default function App() {
               <div className="catalog-heading"><div><div className="eyebrow">EXPLORE PRODUCTS</div><h2>کاتالوگ برنامه‌ها</h2></div><span className="catalog-state"><i/> کاتالوگ نمایشی · بسته‌ها هنوز منتشر نشده‌اند</span></div>
               <div className="registry-status" role="status">{appCenterData ? `رجیستری محلی آماده است · ${appCenterData.installedProductIds.length} برنامه ثبت‌شده · کاتالوگ ${appCenterData.catalogVersion}` : registryError || "در حال خواندن رجیستری محلی..."}</div>
               <div className="catalog-grid">
-                {products.map((product) => <article className="catalog-card" key={product.name}><div className="catalog-card-top"><div className={"product-mark " + product.tone}>{product.mark}</div><span className="catalog-category">{product.category}</span></div><h3>{product.name}</h3><p>{product.subtitle}</p><div className="catalog-card-bottom"><span className="package-unavailable">بسته نصب منتشر نشده</span><button disabled title="پس از انتشار بسته مستقل فعال می‌شود">به‌زودی</button></div></article>)}
+                {products.map((product) => <article className="catalog-card" key={product.name}><div className="catalog-card-top"><div className={"product-mark " + product.tone}>{product.mark}</div><span className="catalog-category">{product.category}</span></div><h3>{product.name}</h3><p>{product.subtitle}</p><div className="catalog-card-bottom"><span className="package-unavailable">{appCenterData?.installedProductIds.includes(product.name.toLowerCase()) ? "نصب‌شده" : appCenterData?.products.find((entry) => entry.productId === product.name.toLowerCase())?.package ? "بسته آماده نصب" : "بسته نصب منتشر نشده"}</span><button className={appCenterData?.installedProductIds.includes(product.name.toLowerCase()) ? "registry-action" : ""} disabled={!appCenterData?.installedProductIds.includes(product.name.toLowerCase()) && !appCenterData?.products.find((entry) => entry.productId === product.name.toLowerCase())?.package} onClick={() => { const id = product.name.toLowerCase(); const action = appCenterData?.installedProductIds.includes(id) ? "uninstall_product" : "install_product"; invoke<string>(action, { productId: id }).then(() => invoke<AppCenterData>("get_app_center_data")).then(setAppCenterData).catch((error: unknown) => setRegistryError(String(error))); }}>{appCenterData?.installedProductIds.includes(product.name.toLowerCase()) ? "حذف نصب" : appCenterData?.products.find((entry) => entry.productId === product.name.toLowerCase())?.package ? "نصب" : "به‌زودی"}</button></div></article>)}
               </div>
               <div className="distribution-note"><b>چرا هنوز نصب فعال نیست؟</b><span>برای نصب واقعی، هر محصول به بسته مستقل، نسخه سازگار و فایل انتشار معتبر نیاز دارد. این بخش اکنون رابط اولیه و انتخاب Edition را نشان می‌دهد؛ دانلود و نصب خودکار هنوز پیاده‌سازی نشده است.</span></div>
             </section>
