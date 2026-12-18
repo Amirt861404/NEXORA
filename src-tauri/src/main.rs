@@ -144,6 +144,15 @@ fn current_architecture() -> &'static str {
     else { "unsupported" }
 }
 
+fn is_trusted_download_url(url: &reqwest::Url) -> bool {
+    let trusted = ["github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"];
+    url.scheme() == "https"
+        && url.port_or_known_default() == Some(443)
+        && url.username().is_empty()
+        && url.password().is_none()
+        && trusted.iter().any(|allowed| url.host_str() == Some(*allowed))
+}
+
 fn verify_release(release: &PackageRelease) -> Result<reqwest::Url, String> {
     if release.archive_format != "zip" { return Err("Only ZIP packages are currently supported".into()); }
     if !valid_version(&release.version) { return Err("Invalid package version".into()); }
@@ -154,10 +163,8 @@ fn verify_release(release: &PackageRelease) -> Result<reqwest::Url, String> {
         return Err("Invalid SHA-256 value in catalog".into());
     }
     let url = reqwest::Url::parse(&release.download_url).map_err(|_| "Invalid package URL")?;
-    let host = url.host_str().unwrap_or_default();
-    let trusted = ["github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"];
-    if url.scheme() != "https" || !trusted.iter().any(|allowed| host == *allowed) {
-        return Err("Package URL is not on an approved HTTPS host".into());
+    if !is_trusted_download_url(&url) {
+        return Err("Package URL is not on an approved HTTPS host and port".into());
     }
     Ok(url)
 }
@@ -204,11 +211,21 @@ async fn install_product(app: AppHandle, product_id: String) -> Result<String, S
         return Err("This package is not compatible with the current operating system or architecture".into());
     }
     let url = verify_release(release)?;
-    let response = reqwest::Client::new().get(url).send().await.map_err(|error| error.to_string())?;
+    // Validate every redirect before following it; checking only the final URL is too late.
+    let client = reqwest::Client::builder()
+        .redirect(reqwest::redirect::Policy::custom(|attempt| {
+            if attempt.previous().len() >= 5 || !is_trusted_download_url(attempt.url()) {
+                attempt.stop()
+            } else {
+                attempt.follow()
+            }
+        }))
+        .build()
+        .map_err(|error| format!("Could not configure secure package downloader: {error}"))?;
+    let response = client.get(url).send().await.map_err(|error| error.to_string())?;
     if !response.status().is_success() { return Err(format!("Package download failed: HTTP {}", response.status())); }
-    let final_host = response.url().host_str().unwrap_or_default();
-    if !["github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com"].contains(&final_host) {
-        return Err("Package redirect left the approved download hosts".into());
+    if !is_trusted_download_url(response.url()) {
+        return Err("Package redirect ended outside the approved HTTPS download hosts".into());
     }
     if response.content_length().map(|size| size > MAX_PACKAGE_BYTES).unwrap_or(false) {
         return Err("Downloaded package exceeds the size limit".into());
