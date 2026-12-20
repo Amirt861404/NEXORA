@@ -89,6 +89,15 @@ export default function App() {
   const [edition, setEdition] = useState<"modular" | "complete">("modular");
   const [appCenterData, setAppCenterData] = useState<AppCenterData | null>(null);
   const [registryError, setRegistryError] = useState("");
+  const [showFoundingCredits, setShowFoundingCredits] = useState(() => {
+    try { return localStorage.getItem("nexora.founding-credits.v1") !== "seen"; }
+    catch { return true; }
+  });
+
+  const enterNexora = () => {
+    try { localStorage.setItem("nexora.founding-credits.v1", "seen"); } catch { /* Continue when storage is unavailable. */ }
+    setShowFoundingCredits(false);
+  };
 
   useEffect(() => {
     invoke<AppCenterData>("get_app_center_data")
@@ -228,6 +237,61 @@ export default function App() {
           </>}
         </div>
       </section>
+
+      {showFoundingCredits && (
+        <section className="founding-overlay" role="dialog" aria-modal="true" aria-labelledby="founding-title" dir="ltr">
+          <div className="founding-panel">
+            <div className="founding-brand"><span className="founding-mark">N</span><span>NEXORA</span></div>
+            <p className="founding-kicker">THE PEOPLE & TECHNOLOGY BEHIND NEXORA</p>
+            <h1 id="founding-title">یک ایده، یک همکاری، یک آغاز</h1>
+            <p className="founding-intro">داستان NEXORA با یک چشم‌انداز انسانی و کمک هوش مصنوعی در مسیر توسعه آغاز شد.</p>
+            <div className="founding-credits">
+              <article className="founding-credit founding-founder">
+                <span className="founding-role">FOUNDER & IDEA CREATOR</span>
+                <strong>AMIR</strong>
+                <small>بنیان‌گذار و ایده‌پرداز NEXORA</small>
+              </article>
+              <article className="founding-credit">
+                <span className="founding-role">AI DEVELOPMENT ASSISTANT</span>
+                <strong>ChatGPT</strong>
+                <small>دستیار هوش مصنوعی در طراحی و کدنویسی · OpenAI</small>
+              </article>
+              <article className="founding-credit">
+                <span className="founding-role">CODE & BUILD PLATFORM</span>
+                <strong>GitHub</strong>
+                <small>زیرساخت میزبانی کد و ساخت خودکار برنامه</small>
+              </article>
+            </div>
+            <p className="founding-tagline">HUMAN VISION. AI COLLABORATION. REAL CREATION.</p>
+            <button className="founding-enter" onClick={enterNexora}>ورود به NEXORA <span aria-hidden="true">↗</span></button>
+            <p className="founding-note">معرفی نقش ابزارها و زیرساخت‌های مورد استفاده؛ بدون ادعای حمایت یا مشارکت رسمی شرکت‌ها.</p>
+          </div>
+        </section>
+      )}
+      <style>{`
+        .founding-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:rgba(8,10,10,.88);backdrop-filter:blur(14px);animation:foundingFade .35s ease both}
+        .founding-panel{width:min(760px,100%);max-height:calc(100vh - 44px);overflow:auto;padding:clamp(24px,5vw,52px);border:1px solid #3a4138;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#d5f36a12,transparent 45%),#171b1b;color:#f1f0e8;text-align:center;box-shadow:0 30px 100px #0008;animation:foundingRise .45s ease both}
+        .founding-brand{display:flex;align-items:center;justify-content:center;gap:12px;font:800 17px Arial,sans-serif;letter-spacing:4px;color:#f1f0e8}
+        .founding-mark{width:38px;height:38px;display:grid;place-items:center;background:#d5f36a;color:#171b1b;border-radius:10px;font:800 23px Arial,sans-serif;letter-spacing:0;transform:rotate(-7deg)}
+        .founding-kicker{margin:25px 0 9px;color:#d5f36a;font:9px Arial,sans-serif;letter-spacing:2px}
+        .founding-panel h1{margin:0;font-size:clamp(23px,4vw,34px);line-height:1.6;letter-spacing:0;color:#f1f0e8}
+        .founding-intro{max-width:520px;margin:8px auto 26px;color:#aeb5aa;font-size:12px;line-height:2;direction:rtl}
+        .founding-credits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+        .founding-credit{min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:17px 10px;border:1px solid #343c34;border-radius:11px;background:#202622}
+        .founding-founder{border-color:#a7c65a80;background:linear-gradient(150deg,#d5f36a12,#202622 65%)}
+        .founding-role{font:8px Arial,sans-serif;letter-spacing:1.1px;color:#a9b39e;line-height:1.5}
+        .founding-credit strong{font:700 clamp(17px,3vw,23px) Arial,sans-serif;color:#d5f36a;letter-spacing:.3px}
+        .founding-credit small{font-size:10px;line-height:1.8;color:#c0c6bb;direction:rtl}
+        .founding-tagline{margin:24px 0 17px;color:#aeb5aa;font:8px Arial,sans-serif;letter-spacing:1.8px}
+        .founding-enter{min-width:190px;padding:12px 19px;border:0;border-radius:7px;background:#d5f36a;color:#1c2415;font-weight:800;font-size:12px;cursor:pointer;transition:transform .2s,filter .2s}
+        .founding-enter:hover{transform:translateY(-2px);filter:brightness(1.06)}
+        .founding-enter span{padding-left:12px}
+        .founding-note{margin:16px 0 0;color:#7f897e;font-size:9px;line-height:1.8;direction:rtl}
+        @keyframes foundingFade{from{opacity:0}to{opacity:1}}
+        @keyframes foundingRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+        @media(max-width:620px){.founding-credits{grid-template-columns:1fr}.founding-credit{min-height:105px}.founding-panel{padding:24px 18px}.founding-kicker{font-size:8px}}
+        @media(prefers-reduced-motion:reduce){.founding-overlay,.founding-panel{animation:none}}
+      `}</style>
     </main>
   );
 }
