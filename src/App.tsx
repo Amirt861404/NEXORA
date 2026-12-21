@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { NexoraMark, ProductGlyph } from "./ProductGlyph";
 
 type AppCenterData = { catalogVersion: number; products: Array<{ productId: string; displayName: string; description: string; category: string; status: string; package: null | { version: string } }>; installedProductIds: string[] };
 
@@ -120,7 +121,7 @@ export default function App() {
     <main className={dark ? "shell dark" : "shell light"} dir="rtl">
       <aside className="sidebar">
         <button className="brand-lockup" onClick={() => { setActiveNav("خانه"); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label="بازگشت به خانه">
-          <div className="brand-symbol"><span /><span /><span /></div>
+          <NexoraMark className="brand-symbol" />
           <div><strong>NEXORA</strong><small>ONE / COMMAND</small></div>
         </button>
         <div className="side-label">فضای کاری</div>
@@ -167,7 +168,7 @@ export default function App() {
               <div className="catalog-heading"><div><div className="eyebrow">EXPLORE PRODUCTS</div><h2>کاتالوگ برنامه‌ها</h2></div><span className="catalog-state"><i/> {products.length.toLocaleString("fa-IR")} محصول ثبت‌شده · انتشار بسته‌ها مرحله‌ای خواهد بود</span></div>
               <div className="registry-status" role="status">{appCenterData ? `رجیستری محلی آماده است · ${appCenterData.installedProductIds.length} برنامه ثبت‌شده · کاتالوگ ${appCenterData.catalogVersion}` : registryError || "در حال خواندن رجیستری محلی..."}</div>
               <div className="catalog-grid">
-                {products.map((product) => <article className="catalog-card" key={product.name}><div className="catalog-card-top"><div className={"product-mark " + product.tone}>{product.mark}</div><span className="catalog-category">{product.category}</span></div><h3>{product.name}</h3><p>{product.subtitle}</p><div className="catalog-card-bottom"><span className="package-unavailable">{appCenterData?.installedProductIds.includes(productIdFor(product.name)) ? "نصب‌شده" : appCenterData?.products.find((entry) => entry.productId === productIdFor(product.name))?.package ? "بسته آماده نصب" : "بسته نصب منتشر نشده"}</span><button className={appCenterData?.installedProductIds.includes(productIdFor(product.name)) ? "registry-action" : ""} disabled={!appCenterData?.installedProductIds.includes(productIdFor(product.name)) && !appCenterData?.products.find((entry) => entry.productId === productIdFor(product.name))?.package} onClick={() => { const id = productIdFor(product.name); const action = appCenterData?.installedProductIds.includes(id) ? "uninstall_product" : "install_product"; invoke<string>(action, { productId: id }).then(() => invoke<AppCenterData>("get_app_center_data")).then(setAppCenterData).catch((error: unknown) => setRegistryError(String(error))); }}>{appCenterData?.installedProductIds.includes(productIdFor(product.name)) ? "حذف نصب" : appCenterData?.products.find((entry) => entry.productId === productIdFor(product.name))?.package ? "نصب" : "به‌زودی"}</button></div></article>)}
+                {products.map((product) => <article className="catalog-card" key={product.name}><div className="catalog-card-top"><div className={"product-mark " + product.tone}><ProductGlyph name={product.name} /></div><span className="catalog-category">{product.category}</span></div><h3>{product.name}</h3><p>{product.subtitle}</p><div className="catalog-card-bottom"><span className="package-unavailable">{appCenterData?.installedProductIds.includes(productIdFor(product.name)) ? "نصب‌شده" : appCenterData?.products.find((entry) => entry.productId === productIdFor(product.name))?.package ? "بسته آماده نصب" : "بسته نصب منتشر نشده"}</span><button className={appCenterData?.installedProductIds.includes(productIdFor(product.name)) ? "registry-action" : ""} disabled={!appCenterData?.installedProductIds.includes(productIdFor(product.name)) && !appCenterData?.products.find((entry) => entry.productId === productIdFor(product.name))?.package} onClick={() => { const id = productIdFor(product.name); const action = appCenterData?.installedProductIds.includes(id) ? "uninstall_product" : "install_product"; invoke<string>(action, { productId: id }).then(() => invoke<AppCenterData>("get_app_center_data")).then(setAppCenterData).catch((error: unknown) => setRegistryError(String(error))); }}>{appCenterData?.installedProductIds.includes(productIdFor(product.name)) ? "حذف نصب" : appCenterData?.products.find((entry) => entry.productId === productIdFor(product.name))?.package ? "نصب" : "به‌زودی"}</button></div></article>)}
               </div>
               <div className="distribution-note"><b>چرا هنوز نصب فعال نیست؟</b><span>برای نصب واقعی، هر محصول به بسته مستقل، نسخه سازگار و فایل انتشار معتبر نیاز دارد. زیرساخت نصب در NEXORA ONE پیاده‌سازی شده است؛ تا زمانی که بسته واقعی و قابل‌راستی‌آزمایی هر محصول منتشر نشود، دکمه نصب آن غیرفعال می‌ماند.</span></div>
             </section>
@@ -241,7 +242,7 @@ export default function App() {
       {showFoundingCredits && (
         <section className="founding-overlay" role="dialog" aria-modal="true" aria-labelledby="founding-title" dir="ltr">
           <div className="founding-panel">
-            <div className="founding-brand"><span className="founding-mark">N</span><span>NEXORA</span></div>
+            <div className="founding-brand"><span className="founding-mark"><NexoraMark /></span><span>NEXORA</span></div>
             <p className="founding-kicker">THE PEOPLE & TECHNOLOGY BEHIND NEXORA</p>
             <h1 id="founding-title">یک ایده، یک همکاری، یک آغاز</h1>
             <p className="founding-intro">داستان NEXORA با یک چشم‌انداز انسانی و کمک هوش مصنوعی در مسیر توسعه آغاز شد.</p>
