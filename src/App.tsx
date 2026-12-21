@@ -211,7 +211,7 @@ export default function App() {
             <div className="product-grid">
               {filtered.map((product, index) => (
                 <article className="product-card" key={product.name} style={{ animationDelay: index * 45 + "ms" }}>
-                  <div className="product-top"><div className={"product-mark " + product.tone}>{product.mark}</div><span className="product-code">N / {String(index + 1).padStart(2, "0")}</span></div>
+                  <div className="product-top"><div className={"product-mark " + product.tone}><ProductGlyph name={product.name} /></div><span className="product-code">N / {String(index + 1).padStart(2, "0")}</span></div>
                   <div className="product-info"><h3>{product.name}</h3><p>{product.subtitle}</p></div>
                   <div className="product-bottom"><span className="status"><i /> در نقشه راه</span><span className="launch-arrow">↗</span></div>
                 </article>
