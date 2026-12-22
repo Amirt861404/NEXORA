@@ -1,18 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="54" y1="28" x2="460" y2="490" gradientUnits="userSpaceOnUse"><stop stop-color="#27312a"/><stop offset=".55" stop-color="#151c18"/><stop offset="1" stop-color="#0d1110"/></linearGradient>
-    <linearGradient id="lime" x1="96" y1="92" x2="425" y2="421" gradientUnits="userSpaceOnUse"><stop stop-color="#f0ffb7"/><stop offset=".52" stop-color="#d8f36a"/><stop offset="1" stop-color="#8eaf39"/></linearGradient>
-    <linearGradient id="coral" x1="105" y1="90" x2="275" y2="290" gradientUnits="userSpaceOnUse"><stop stop-color="#ffc1a7"/><stop offset="1" stop-color="#ef765e"/></linearGradient>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 260 -260 0 256 256)" gradientUnits="userSpaceOnUse"><stop stop-color="#d8f36a" stop-opacity=".12"/><stop offset="1" stop-color="#d8f36a" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="512" height="512" rx="118" fill="url(#bg)"/>
-  <rect width="512" height="512" rx="118" fill="url(#glow)"/>
-  <rect x="17" y="17" width="478" height="478" rx="104" fill="none" stroke="#d8f36a" stroke-opacity=".2" stroke-width="2"/>
-  <path d="M82 358V151c0-22 26-33 42-18l224 214V154h82v207c0 22-26 33-42 18L164 165v193z" fill="url(#lime)"/>
-  <path d="M82 151c0-22 26-33 42-18l73 69v91L82 213z" fill="url(#coral)"/>
-  <path d="m348 303 82 75v-20c0-10-4-19-11-26l-71-65z" fill="url(#coral)"/>
-  <path d="m239 235 78 74v-91l-78-74z" fill="#fff" opacity=".16"/>
-  <circle cx="417" cy="91" r="12" fill="#ef765e"/>
-  <circle cx="95" cy="419" r="7" fill="#d8f36a"/>
-  <path d="M100 449h92" stroke="#d8f36a" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+<defs>
+ <linearGradient id="bg" x1="36" y1="20" x2="470" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#292331"/><stop offset=".5" stop-color="#17191f"/><stop offset="1" stop-color="#101214"/></linearGradient>
+ <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 260 -260 0 256 238)" gradientUnits="userSpaceOnUse"><stop stop-color="#aa91f4" stop-opacity=".2"/><stop offset="1" stop-color="#aa91f4" stop-opacity="0"/></radialGradient>
+ <linearGradient id="lime" x1="138" y1="100" x2="373" y2="404" gradientUnits="userSpaceOnUse"><stop stop-color="#f4ffc1"/><stop offset=".52" stop-color="#d9f36b"/><stop offset="1" stop-color="#8eaf39"/></linearGradient>
+ <linearGradient id="coral" x1="130" y1="120" x2="300" y2="360" gradientUnits="userSpaceOnUse"><stop stop-color="#ffc4ae"/><stop offset="1" stop-color="#f07860"/></linearGradient>
+ <linearGradient id="violet" x1="375" y1="105" x2="150" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="#d9ccff"/><stop offset="1" stop-color="#8c76d8"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="118" fill="url(#bg)"/><rect width="512" height="512" rx="118" fill="url(#glow)"/>
+<rect x="16" y="16" width="480" height="480" rx="105" fill="none" stroke="#ffffff" stroke-opacity=".13" stroke-width="2"/>
+<path d="M256 62 424 159v194L256 450 88 353V159z" fill="none" stroke="#d9f36b" stroke-opacity=".42" stroke-width="3"/>
+<path d="m256 94 140 81v162l-140 81-140-81V175z" fill="#ffffff" fill-opacity=".035" stroke="#d9f36b" stroke-opacity=".45" stroke-width="3"/>
+<path d="m256 116 120 69v142l-120 69-120-69V185z" fill="url(#lime)"/>
+<path d="m256 116 120 69-120 69-120-69z" fill="#f3ffd0"/>
+<path d="m136 185 120 69v142l-120-69z" fill="url(#coral)"/>
+<path d="m256 254 120-69v142l-120 69z" fill="url(#violet)"/>
+<path d="m256 254 120-69-37 142-83 69z" fill="#7764bb" fill-opacity=".28"/>
+<circle cx="256" cy="254" r="13" fill="#fff"/><circle cx="416" cy="92" r="12" fill="#ff806e"/>
+<path d="M95 414h74" stroke="#d9f36b" stroke-width="4" stroke-linecap="round"/><path d="M338 426h54" stroke="#aa91f4" stroke-width="4" stroke-linecap="round"/>
 </svg>
