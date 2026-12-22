@@ -65,9 +65,15 @@ export function ProductGlyph({ name, className = "" }: { name: string; className
 
 export function NexoraMark({ className = "" }: { className?: string }) {
   return <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
-    <path d="M9 49V15h10l26 25V15h10v34H45L19 24v25z" fill="currentColor"/>
-    <path d="M9 15h10v9L9 15z" fill="#F28F72"/>
-    <path d="M45 40h10v9z" fill="#D6F36A"/>
-    <path d="M27 15h10v34H27z" fill="currentColor" opacity=".18"/>
+    <defs>
+      <linearGradient id="nexoraMarkLime" x1="8" y1="8" x2="54" y2="57" gradientUnits="userSpaceOnUse"><stop stopColor="#F0FFB7"/><stop offset=".55" stopColor="#D8F36A"/><stop offset="1" stopColor="#8EAF39"/></linearGradient>
+      <linearGradient id="nexoraMarkCoral" x1="10" y1="10" x2="30" y2="35" gradientUnits="userSpaceOnUse"><stop stopColor="#FFC1A7"/><stop offset="1" stopColor="#F07860"/></linearGradient>
+    </defs>
+    <path d="M8 47.5V16.8c0-3.7 4.4-5.6 7.1-3l29.8 28.4V16.5h11v31.1c0 3.7-4.4 5.6-7.1 3L19 22.2v25.3z" fill="url(#nexoraMarkLime)"/>
+    <path d="M8 16.8c0-3.7 4.4-5.6 7.1-3l8.1 7.7v11.7L8 18.8z" fill="url(#nexoraMarkCoral)"/>
+    <path d="M44.9 39.5 55.9 50v-2.4c0-1.2-.4-2.3-1.3-3.1l-9.7-9.2z" fill="#F07860"/>
+    <path d="M27.5 30.2 38.2 40.4V27.8L27.5 17.6z" fill="#fff" opacity=".17"/>
+    <circle cx="52.5" cy="10.5" r="3.2" fill="#F07860"/>
+    <path d="M10 54h17" stroke="#D8F36A" strokeWidth="1.5" strokeLinecap="round" opacity=".55"/>
   </svg>;
 }
