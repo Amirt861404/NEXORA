@@ -174,31 +174,51 @@ export default function App() {
               <div className="distribution-note"><b>چرا هنوز نصب فعال نیست؟</b><span>برای نصب واقعی، هر محصول به بسته مستقل، نسخه سازگار و فایل انتشار معتبر نیاز دارد. زیرساخت نصب در NEXORA ONE پیاده‌سازی شده است؛ تا زمانی که بسته واقعی و قابل‌راستی‌آزمایی هر محصول منتشر نشود، دکمه نصب آن غیرفعال می‌ماند.</span></div>
             </section>
           ) : <>
-          <section className="welcome">
-            <div className="welcome-copy">
-              <div className="eyebrow"><span /> THE NEXT SPACE IS YOURS</div>
-              <h1>مرزها را کنار بزن.<br /><em>از اینجا آغاز کن.</em></h1>
-              <p>مرکز فرماندهی اکوسیستم نکسورا؛ جایی برای دسترسی به ابزارها، ساختن ایده‌ها و شکل‌دادن به جریان کار خودت.</p>
+          <section className="welcome creative-hero">
+            <div className="hero-copy">
+              <div className="hero-kicker"><span className="hero-kicker-line"/><span>THE CREATIVE OPERATING SPACE</span><b>01 / 05</b></div>
+              <h1>ایده‌ها را<br/><em>به حرکت</em> درآور.</h1>
+              <p>مرکز فرماندهی NEXORA؛ نقطه اتصال ابزارها، پروژه‌ها و جریان‌های کاری تو. یک فضای منعطف برای فکرکردن، ساختن و پیش‌رفتن.</p>
               <div className="welcome-actions">
-                <button className="primary-action" onClick={goToProducts}>کاوش برنامه‌ها <span>↗</span></button>
-                <span className="welcome-meta">یک فضای کاری، انتخاب‌های بی‌نهایت</span>
+                <button className="primary-action" onClick={goToProducts}>ورود به جهان برنامه‌ها <span>↗</span></button>
+                <button className="hero-secondary" onClick={() => setActiveNav("گالری تم‌ها")}>شخصی‌سازی فضا <span>✳</span></button>
               </div>
+              <div className="hero-proof"><span><i/> LOCAL BY DESIGN</span><span>ONE ECOSYSTEM / MANY POSSIBILITIES</span></div>
             </div>
-            <div className="orbital-art" aria-hidden="true">
-              <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
-              <div className="core-shape"><span>N</span></div><i className="satellite sat-one" /><i className="satellite sat-two" /><i className="satellite sat-three" />
-              <div className="art-caption">EXPLORE / CREATE / EVOLVE</div>
+            <div className="hero-artwork" aria-hidden="true">
+              <div className="hero-art-grid"/>
+              <div className="hero-ring ring-one"/><div className="hero-ring ring-two"/><div className="hero-ring ring-three"/>
+              <div className="hero-disc disc-back"/><div className="hero-disc disc-front"/>
+              <svg className="hero-emblem" viewBox="0 0 360 360">
+                <defs>
+                  <linearGradient id="heroLime" x1="60" y1="30" x2="300" y2="330" gradientUnits="userSpaceOnUse"><stop stopColor="#F4FFB9"/><stop offset=".48" stopColor="#D8F36A"/><stop offset="1" stopColor="#8FAF39"/></linearGradient>
+                  <linearGradient id="heroCoral" x1="65" y1="50" x2="290" y2="300" gradientUnits="userSpaceOnUse"><stop stopColor="#FFC4AD"/><stop offset="1" stopColor="#F07860"/></linearGradient>
+                  <linearGradient id="heroLilac" x1="290" y1="35" x2="80" y2="320" gradientUnits="userSpaceOnUse"><stop stopColor="#D5C7FF"/><stop offset="1" stopColor="#8D78D7"/></linearGradient>
+                </defs>
+                <path d="M180 28 306 101 306 247 180 320 54 247 54 101Z" fill="none" stroke="#F5F2E8" strokeOpacity=".18" strokeWidth="1.5"/>
+                <path d="m180 52 96 55v111l-96 55-96-55V107z" fill="#D8F36A" fillOpacity=".06" stroke="#D8F36A" strokeOpacity=".35"/>
+                <path d="m180 72 74 43v86l-74 43-74-43v-86z" fill="url(#heroLime)"/>
+                <path d="m180 72 74 43-74 43-74-43z" fill="#F3FFD0"/>
+                <path d="m180 158 74-43v86l-74 43z" fill="#A5C54A"/>
+                <path d="m106 115 74 43v86l-74-43z" fill="url(#heroCoral)"/>
+                <path d="m180 158 74-43-23 89-51 40z" fill="url(#heroLilac)" opacity=".92"/>
+                <path d="m180 158 0 86-74-43v-86z" fill="#F07860" opacity=".28"/>
+                <circle cx="180" cy="158" r="8" fill="#fff"/>
+              </svg>
+              <div className="hero-float hero-float-top"><span className="float-spark">✳</span><div><b>CREATE</b><small>از ایده تا اجرا</small></div></div>
+              <div className="hero-float hero-float-bottom"><span className="float-wave">⌁</span><div><b>CONNECTED</b><small>یکپارچگی هوشمند</small></div></div>
+              <span className="art-coordinate coord-a">47° 22' N</span><span className="art-coordinate coord-b">N / 001</span>
             </div>
-            <div className="hero-index">N° 01 <span>/ NEXORA ONE</span></div>
+            <div className="hero-bottomline"><span>EXPLORE <i>✳</i> CREATE <i>✳</i> EVOLVE</span><span>NEXORA ONE — COMMAND SPACE</span></div>
           </section>
 
           {notice && <div className="notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")}>×</button></div>}
 
-          <section className="quick-section">
-            <div className="section-head"><div><div className="eyebrow">YOUR CONTROL CENTER</div><h2>دسترسی سریع</h2></div><span className="count-label">فضای تو، با ریتم تو</span></div>
+          <section className="quick-section creative-quick">
+            <div className="section-head"><div><div className="eyebrow">YOUR SPACE / YOUR TOOLS</div><h2>شروع سریع</h2></div><span className="count-label">چهار مسیر برای ادامه‌دادن</span></div>
             <div className="quick-grid">
-              {quickLinks.map((item) => <button className="quick-card" key={item.title} onClick={() => item.title === "همه برنامه‌ها" ? (setActiveNav("مرکز برنامه‌ها"), setNotice("")) : item.title === "شخصی‌سازی" ? (setActiveNav("گالری تم‌ها"), setNotice("")) : setNotice("این بخش در نسخه‌های بعدی فعال می‌شود.")}>
-                <span className={"quick-icon " + item.tone}>{item.icon}</span><span className="quick-copy"><b>{item.title}</b><small>{item.detail}</small></span><span className="quick-arrow">↗</span>
+              {quickLinks.map((item,index) => <button className={"quick-card quick-card-"+index} key={item.title} onClick={() => item.title === "همه برنامه‌ها" ? (setActiveNav("مرکز برنامه‌ها"), setNotice("")) : item.title === "شخصی‌سازی" ? (setActiveNav("گالری تم‌ها"), setNotice("")) : setNotice("این بخش در نسخه‌های بعدی فعال می‌شود.")}>
+                <span className={"quick-icon " + item.tone}><span>{item.icon}</span><i/></span><span className="quick-copy"><b>{item.title}</b><small>{item.detail}</small></span><span className="quick-arrow">↗</span><span className="quick-index">0{index+1}</span>
               </button>)}
             </div>
           </section>
