@@ -66,14 +66,18 @@ export function ProductGlyph({ name, className = "" }: { name: string; className
 export function NexoraMark({ className = "" }: { className?: string }) {
   return <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
     <defs>
-      <linearGradient id="nexoraMarkLime" x1="8" y1="8" x2="54" y2="57" gradientUnits="userSpaceOnUse"><stop stopColor="#F0FFB7"/><stop offset=".55" stopColor="#D8F36A"/><stop offset="1" stopColor="#8EAF39"/></linearGradient>
-      <linearGradient id="nexoraMarkCoral" x1="10" y1="10" x2="30" y2="35" gradientUnits="userSpaceOnUse"><stop stopColor="#FFC1A7"/><stop offset="1" stopColor="#F07860"/></linearGradient>
+      <linearGradient id="nexoraPrismA" x1="8" y1="8" x2="55" y2="57" gradientUnits="userSpaceOnUse"><stop stopColor="#F5FFC4"/><stop offset=".5" stopColor="#D9F36B"/><stop offset="1" stopColor="#8FAF39"/></linearGradient>
+      <linearGradient id="nexoraPrismB" x1="10" y1="8" x2="47" y2="55" gradientUnits="userSpaceOnUse"><stop stopColor="#FFC4AE"/><stop offset="1" stopColor="#F07860"/></linearGradient>
+      <linearGradient id="nexoraPrismC" x1="48" y1="8" x2="15" y2="56" gradientUnits="userSpaceOnUse"><stop stopColor="#D9CCFF"/><stop offset="1" stopColor="#8C76D8"/></linearGradient>
     </defs>
-    <path d="M8 47.5V16.8c0-3.7 4.4-5.6 7.1-3l29.8 28.4V16.5h11v31.1c0 3.7-4.4 5.6-7.1 3L19 22.2v25.3z" fill="url(#nexoraMarkLime)"/>
-    <path d="M8 16.8c0-3.7 4.4-5.6 7.1-3l8.1 7.7v11.7L8 18.8z" fill="url(#nexoraMarkCoral)"/>
-    <path d="M44.9 39.5 55.9 50v-2.4c0-1.2-.4-2.3-1.3-3.1l-9.7-9.2z" fill="#F07860"/>
-    <path d="M27.5 30.2 38.2 40.4V27.8L27.5 17.6z" fill="#fff" opacity=".17"/>
-    <circle cx="52.5" cy="10.5" r="3.2" fill="#F07860"/>
-    <path d="M10 54h17" stroke="#D8F36A" strokeWidth="1.5" strokeLinecap="round" opacity=".55"/>
+    <path d="M32 3.8 58.2 19v26L32 60.2 5.8 45V19z" fill="#1c2020" stroke="#ffffff" strokeOpacity=".2" strokeWidth="1.2"/>
+    <path d="m32 9.5 20.8 12v21L32 54.5 11.2 42.5v-21z" fill="none" stroke="url(#nexoraPrismA)" strokeOpacity=".55" strokeWidth="1.1"/>
+    <path d="m32 12 15.7 9.1v18.2L32 48.4l-15.7-9.1V21.1z" fill="url(#nexoraPrismA)"/>
+    <path d="m32 12 15.7 9.1L32 30.2l-15.7-9.1z" fill="#F3FFD0"/>
+    <path d="m16.3 21.1 15.7 9.1v18.2l-15.7-9.1z" fill="url(#nexoraPrismB)"/>
+    <path d="m32 30.2 15.7-9.1v18.2L32 48.4z" fill="url(#nexoraPrismC)"/>
+    <path d="m32 30.2 15.7-9.1-4.9 18.2L32 48.4z" fill="#8D78D7" opacity=".4"/>
+    <circle cx="51.5" cy="11" r="3.1" fill="#FF806E"/>
+    <path d="M8 51.5h13" stroke="#D9F36B" strokeWidth="1.5" strokeLinecap="round" opacity=".65"/>
   </svg>;
 }
