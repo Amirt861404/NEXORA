@@ -64,12 +64,19 @@ export function ProductGlyph({ name, className = "" }: { name: string; className
 }
 
 export function NexoraMark({ className = "" }: { className?: string }) {
-return <svg className={className} viewBox="0 0 96 96" role="img" aria-label="NEXORA"><defs>
-<linearGradient id="nexoraStone" x1="15" y1="10" x2="82" y2="88" gradientUnits="userSpaceOnUse"><stop stopColor="#F0E4CC"/><stop offset=".52" stopColor="#CDBB98"/><stop offset="1" stopColor="#8E795A"/></linearGradient>
-<linearGradient id="nexoraOlive" x1="18" y1="16" x2="80" y2="82" gradientUnits="userSpaceOnUse"><stop stopColor="#B9BD91"/><stop offset="1" stopColor="#68764B"/></linearGradient>
-<linearGradient id="nexoraCopper" x1="15" y1="18" x2="74" y2="80" gradientUnits="userSpaceOnUse"><stop stopColor="#E0B48C"/><stop offset="1" stopColor="#956246"/></linearGradient></defs>
-<path d="M48 3 87 25.5v45L48 93 9 70.5v-45z" fill="#20241D" stroke="#C8B99B" strokeOpacity=".52" strokeWidth="1.6"/><path d="M48 9 81.5 28.3v38.7L48 86.3 14.5 67V28.3z" fill="none" stroke="#A9A17E" strokeOpacity=".8" strokeWidth="1.2"/>
-<path d="M22 29.5 48 14.5l26 15v37L48 81.5l-26-15z" fill="url(#nexoraOlive)"/><path d="m22 29.5 26 15 26-15-26-15z" fill="url(#nexoraStone)"/><path d="M22 29.5v37l26 15v-37z" fill="url(#nexoraCopper)"/><path d="M74 29.5v37l-26 15v-37z" fill="#30392B"/>
-<path d="M48 14.5v30m0 0-26-15m26 15 26-15" fill="none" stroke="#F2E8D6" strokeOpacity=".82" strokeWidth="1.2"/><path d="M31 61 48 31l17 30M37 52h22" fill="none" stroke="#F3E8D4" strokeWidth="5.2" strokeLinecap="square" strokeLinejoin="miter"/>
-<circle cx="48" cy="44.5" r="3" fill="#E7BD91"/><circle cx="48" cy="48" r="42" fill="none" stroke="#E0D1B4" strokeOpacity=".16" strokeDasharray="1.5 4"/><path d="M48 1v7M48 88v7M5 48h7M84 48h7" stroke="#C38C65" strokeWidth="1.7" strokeLinecap="round"/><circle cx="79" cy="17" r="2.5" fill="#D6B48D"/></svg>;
+  return <svg className={className} viewBox="0 0 96 96" role="img" aria-label="NEXORA" fill="none">
+    <defs>
+      <linearGradient id="nexoraFrame" x1="12" y1="10" x2="83" y2="88" gradientUnits="userSpaceOnUse"><stop stopColor="#E8DDC5"/><stop offset=".55" stopColor="#A9A17E"/><stop offset="1" stopColor="#6D7650"/></linearGradient>
+      <linearGradient id="nexoraN" x1="26" y1="24" x2="72" y2="72" gradientUnits="userSpaceOnUse"><stop stopColor="#F3E9D7"/><stop offset=".58" stopColor="#D7C5A5"/><stop offset="1" stopColor="#B77D58"/></linearGradient>
+    </defs>
+    <path d="M48 3 87 25.5v45L48 93 9 70.5v-45L48 3Z" fill="#20251E" stroke="url(#nexoraFrame)" strokeWidth="1.7"/>
+    <path d="M48 10 81 29v38L48 86 15 67V29L48 10Z" stroke="#B8B18F" strokeOpacity=".55" strokeDasharray="2 3"/>
+    <path d="M23 29 48 15l25 14v38L48 81 23 67V29Z" fill="#30392B" stroke="#B5BD8A" strokeOpacity=".7"/>
+    <path d="M23 29 48 43l25-14" stroke="#E9DFC9" strokeOpacity=".55" strokeWidth="1.4"/>
+    <path d="M30 65V31L66 65V31" stroke="url(#nexoraN)" strokeWidth="8" strokeLinecap="square" strokeLinejoin="miter"/>
+    <path d="M30 31 66 65" stroke="#F1E7D5" strokeOpacity=".24" strokeWidth="1.2"/>
+    <path d="M48 14v9M48 73v9M14 48h9M73 48h9" stroke="#C58C65" strokeWidth="1.8" strokeLinecap="round"/>
+    <circle cx="48" cy="48" r="3" fill="#D5A47C"/>
+    <circle cx="77" cy="19" r="2" fill="#D5A47C"/>
+  </svg>;
 }
