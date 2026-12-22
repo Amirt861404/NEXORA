@@ -66,17 +66,15 @@ export function ProductGlyph({ name, className = "" }: { name: string; className
 export function NexoraMark({ className = "" }: { className?: string }) {
   return <svg className={className} viewBox="0 0 96 96" role="img" aria-label="NEXORA" fill="none">
     <defs>
-      <linearGradient id="nexoraFrame" x1="12" y1="10" x2="83" y2="88" gradientUnits="userSpaceOnUse"><stop stopColor="#E8DDC5"/><stop offset=".55" stopColor="#A9A17E"/><stop offset="1" stopColor="#6D7650"/></linearGradient>
-      <linearGradient id="nexoraN" x1="26" y1="24" x2="72" y2="72" gradientUnits="userSpaceOnUse"><stop stopColor="#F3E9D7"/><stop offset=".58" stopColor="#D7C5A5"/><stop offset="1" stopColor="#B77D58"/></linearGradient>
+      <linearGradient id="nexoraRibbonA" x1="14" y1="16" x2="78" y2="78" gradientUnits="userSpaceOnUse"><stop stopColor="#D9D2B8"/><stop offset="1" stopColor="#8B9870"/></linearGradient>
+      <linearGradient id="nexoraRibbonB" x1="78" y1="14" x2="18" y2="82" gradientUnits="userSpaceOnUse"><stop stopColor="#C58C65"/><stop offset="1" stopColor="#8E654D"/></linearGradient>
     </defs>
-    <path d="M48 3 87 25.5v45L48 93 9 70.5v-45L48 3Z" fill="#20251E" stroke="url(#nexoraFrame)" strokeWidth="1.7"/>
-    <path d="M48 10 81 29v38L48 86 15 67V29L48 10Z" stroke="#B8B18F" strokeOpacity=".55" strokeDasharray="2 3"/>
-    <path d="M23 29 48 15l25 14v38L48 81 23 67V29Z" fill="#30392B" stroke="#B5BD8A" strokeOpacity=".7"/>
-    <path d="M23 29 48 43l25-14" stroke="#E9DFC9" strokeOpacity=".55" strokeWidth="1.4"/>
-    <path d="M30 65V31L66 65V31" stroke="url(#nexoraN)" strokeWidth="8" strokeLinecap="square" strokeLinejoin="miter"/>
-    <path d="M30 31 66 65" stroke="#F1E7D5" strokeOpacity=".24" strokeWidth="1.2"/>
-    <path d="M48 14v9M48 73v9M14 48h9M73 48h9" stroke="#C58C65" strokeWidth="1.8" strokeLinecap="round"/>
-    <circle cx="48" cy="48" r="3" fill="#D5A47C"/>
-    <circle cx="77" cy="19" r="2" fill="#D5A47C"/>
+    <path d="M18 35C18 22 29 14 40 19c7 3 10 10 16 16l9 9c5 5 13 5 18 0" stroke="url(#nexoraRibbonA)" strokeWidth="9" strokeLinecap="round"/>
+    <path d="M78 35C78 22 67 14 56 19c-7 3-10 10-16 16l-9 9c-5 5-13 5-18 0" stroke="url(#nexoraRibbonB)" strokeWidth="9" strokeLinecap="round"/>
+    <path d="M18 61c0 13 11 21 22 16 7-3 10-10 16-16l9-9c5-5 13-5 18 0" stroke="url(#nexoraRibbonB)" strokeWidth="9" strokeLinecap="round"/>
+    <path d="M78 61c0 13-11 21-22 16-7-3-10-10-16-16l-9-9c-5-5-13-5-18 0" stroke="url(#nexoraRibbonA)" strokeWidth="9" strokeLinecap="round"/>
+    <path d="m48 36 12 12-12 12-12-12 12-12Z" fill="#E7D9BE" stroke="#6E7653" strokeWidth="2"/>
+    <circle cx="48" cy="48" r="3.5" fill="#B87955"/>
+    <path d="M48 8v6M48 82v6M8 48h6M82 48h6" stroke="#B87955" strokeWidth="1.8" strokeLinecap="round" opacity=".8"/>
   </svg>;
 }
