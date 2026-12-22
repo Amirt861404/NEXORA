@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { NexoraMark, ProductGlyph } from "./ProductGlyph";
+import DesignStudio from "./DesignStudio";
 
 type AppCenterData = { catalogVersion: number; products: Array<{ productId: string; displayName: string; description: string; category: string; status: string; package: null | { version: string } }>; installedProductIds: string[] };
 
@@ -128,7 +129,7 @@ export default function App() {
         {[
           ["خانه", "⌂"], ["مرکز برنامه‌ها", "▦"], ["هوش مصنوعی", "✳"], ["گالری تم‌ها", "◈"]
         ].map(([label, glyph]) => (
-          <button key={label} className={activeNav === label ? "nav-item selected" : "nav-item"} onClick={() => label === "مرکز برنامه‌ها" ? (setActiveNav(label), setNotice("")) : (setActiveNav(label), setNotice(label === "خانه" ? "" : "این بخش در نقشه راه NEXORA قرار دارد."))}>
+          <button key={label} className={activeNav === label ? "nav-item selected" : "nav-item"} onClick={() => (setActiveNav(label), setNotice(label === "خانه" || label === "مرکز برنامه‌ها" || label === "گالری تم‌ها" ? "" : "این بخش در نقشه راه NEXORA قرار دارد."))}>
             <span className="nav-glyph">{glyph}</span>{label}
             {label === "خانه" && <kbd>⌘ 1</kbd>}
           </button>
@@ -150,7 +151,7 @@ export default function App() {
         </header>
 
         <div className="content">
-          {activeNav === "مرکز برنامه‌ها" ? (
+          {activeNav === "گالری تم‌ها" ? <DesignStudio /> : activeNav === "مرکز برنامه‌ها" ? (
             <section className="app-center-page">
               <div className="app-center-heading">
                 <div><div className="eyebrow">NEXORA APP CENTER</div><h1>مرکز برنامه‌ها</h1><p>برنامه‌های نکسورا را ببین، نسخه نصب موردنظرت را انتخاب کن و مجموعه خودت را بساز.</p></div>
@@ -196,7 +197,7 @@ export default function App() {
           <section className="quick-section">
             <div className="section-head"><div><div className="eyebrow">YOUR CONTROL CENTER</div><h2>دسترسی سریع</h2></div><span className="count-label">فضای تو، با ریتم تو</span></div>
             <div className="quick-grid">
-              {quickLinks.map((item) => <button className="quick-card" key={item.title} onClick={() => item.title === "همه برنامه‌ها" ? (setActiveNav("مرکز برنامه‌ها"), setNotice("")) : setNotice("این بخش در نسخه‌های بعدی فعال می‌شود.")}>
+              {quickLinks.map((item) => <button className="quick-card" key={item.title} onClick={() => item.title === "همه برنامه‌ها" ? (setActiveNav("مرکز برنامه‌ها"), setNotice("")) : item.title === "شخصی‌سازی" ? (setActiveNav("گالری تم‌ها"), setNotice("")) : setNotice("این بخش در نسخه‌های بعدی فعال می‌شود.")}>
                 <span className={"quick-icon " + item.tone}>{item.icon}</span><span className="quick-copy"><b>{item.title}</b><small>{item.detail}</small></span><span className="quick-arrow">↗</span>
               </button>)}
             </div>
