@@ -174,43 +174,22 @@ export default function App() {
               <div className="distribution-note"><b>چرا هنوز نصب فعال نیست؟</b><span>برای نصب واقعی، هر محصول به بسته مستقل، نسخه سازگار و فایل انتشار معتبر نیاز دارد. زیرساخت نصب در NEXORA ONE پیاده‌سازی شده است؛ تا زمانی که بسته واقعی و قابل‌راستی‌آزمایی هر محصول منتشر نشود، دکمه نصب آن غیرفعال می‌ماند.</span></div>
             </section>
           ) : <>
-          <section className="welcome creative-hero">
-            <div className="hero-copy">
-              <div className="hero-kicker"><span className="hero-kicker-line"/><span>THE CREATIVE OPERATING SPACE</span><b>01 / 05</b></div>
-              <h1>ایده‌ها را<br/><em>به حرکت</em> درآور.</h1>
-              <p>مرکز فرماندهی NEXORA؛ نقطه اتصال ابزارها، پروژه‌ها و جریان‌های کاری تو. یک فضای منعطف برای فکرکردن، ساختن و پیش‌رفتن.</p>
-              <div className="welcome-actions">
-                <button className="primary-action" onClick={goToProducts}>ورود به جهان برنامه‌ها <span>↗</span></button>
-                <button className="hero-secondary" onClick={() => setActiveNav("گالری تم‌ها")}>شخصی‌سازی فضا <span>✳</span></button>
-              </div>
-              <div className="hero-proof"><span><i/> LOCAL BY DESIGN</span><span>ONE ECOSYSTEM / MANY POSSIBILITIES</span></div>
-            </div>
-            <div className="hero-artwork" aria-hidden="true">
-              <div className="hero-art-grid"/>
-              <div className="hero-ring ring-one"/><div className="hero-ring ring-two"/><div className="hero-ring ring-three"/>
-              <div className="hero-disc disc-back"/><div className="hero-disc disc-front"/>
-              <svg className="hero-emblem" viewBox="0 0 360 360">
-                <defs>
-                  <linearGradient id="heroLime" x1="60" y1="30" x2="300" y2="330" gradientUnits="userSpaceOnUse"><stop stopColor="#F4FFB9"/><stop offset=".48" stopColor="#D8F36A"/><stop offset="1" stopColor="#8FAF39"/></linearGradient>
-                  <linearGradient id="heroCoral" x1="65" y1="50" x2="290" y2="300" gradientUnits="userSpaceOnUse"><stop stopColor="#FFC4AD"/><stop offset="1" stopColor="#F07860"/></linearGradient>
-                  <linearGradient id="heroLilac" x1="290" y1="35" x2="80" y2="320" gradientUnits="userSpaceOnUse"><stop stopColor="#D5C7FF"/><stop offset="1" stopColor="#8D78D7"/></linearGradient>
-                </defs>
-                <path d="M180 28 306 101 306 247 180 320 54 247 54 101Z" fill="none" stroke="#F5F2E8" strokeOpacity=".18" strokeWidth="1.5"/>
-                <path d="m180 52 96 55v111l-96 55-96-55V107z" fill="#D8F36A" fillOpacity=".06" stroke="#D8F36A" strokeOpacity=".35"/>
-                <path d="m180 72 74 43v86l-74 43-74-43v-86z" fill="url(#heroLime)"/>
-                <path d="m180 72 74 43-74 43-74-43z" fill="#F3FFD0"/>
-                <path d="m180 158 74-43v86l-74 43z" fill="#A5C54A"/>
-                <path d="m106 115 74 43v86l-74-43z" fill="url(#heroCoral)"/>
-                <path d="m180 158 74-43-23 89-51 40z" fill="url(#heroLilac)" opacity=".92"/>
-                <path d="m180 158 0 86-74-43v-86z" fill="#F07860" opacity=".28"/>
-                <circle cx="180" cy="158" r="8" fill="#fff"/>
-              </svg>
-              <div className="hero-float hero-float-top"><span className="float-spark">✳</span><div><b>CREATE</b><small>از ایده تا اجرا</small></div></div>
-              <div className="hero-float hero-float-bottom"><span className="float-wave">⌁</span><div><b>CONNECTED</b><small>یکپارچگی هوشمند</small></div></div>
-              <span className="art-coordinate coord-a">47° 22' N</span><span className="art-coordinate coord-b">N / 001</span>
-            </div>
-            <div className="hero-bottomline"><span>EXPLORE <i>✳</i> CREATE <i>✳</i> EVOLVE</span><span>NEXORA ONE — COMMAND SPACE</span></div>
-          </section>
+          <section className="welcome creative-hero atelier-hero">
+<div className="hero-copy"><div className="hero-kicker"><span className="hero-kicker-line"/><span>AN INDEPENDENT CREATIVE ECOSYSTEM</span><b>EST. / NEXORA</b></div>
+<h1>فضای ساختن،<br/><em>با امضای تو.</em></h1><p>میز کار تو برای کشف ابزارها، شکل‌دادن به ایده‌ها و ساختن مسیرهای تازه در اکوسیستم نکسوراست.</p>
+<div className="welcome-actions"><button className="primary-action" onClick={goToProducts}>کاوش در برنامه‌ها <span>↗</span></button><button className="hero-secondary" onClick={() => setActiveNav("گالری تم‌ها")}>آزمایشگاه ظاهر <span>✳</span></button></div>
+<div className="hero-proof"><span><i/> OFFLINE-READY FOUNDATION</span><span>THOUGHTFULLY MADE / BUILT TO GROW</span></div></div>
+<div className="hero-artwork atelier-artwork" aria-hidden="true"><div className="atelier-paper"/><div className="atelier-orbit atelier-orbit-a"/><div className="atelier-orbit atelier-orbit-b"/>
+<div className="atelier-seal"><svg className="hero-emblem" viewBox="0 0 360 360"><defs>
+<linearGradient id="sealIvory" x1="80" y1="35" x2="280" y2="320" gradientUnits="userSpaceOnUse"><stop stopColor="#F5EBD5"/><stop offset=".5" stopColor="#D8C8A8"/><stop offset="1" stopColor="#A99470"/></linearGradient>
+<linearGradient id="sealOlive" x1="80" y1="70" x2="280" y2="300" gradientUnits="userSpaceOnUse"><stop stopColor="#B5B88A"/><stop offset="1" stopColor="#68734A"/></linearGradient>
+<linearGradient id="sealCopper" x1="95" y1="80" x2="270" y2="300" gradientUnits="userSpaceOnUse"><stop stopColor="#DCA77F"/><stop offset="1" stopColor="#966044"/></linearGradient></defs>
+<path d="M180 24 307 97v166l-127 73L53 263V97z" fill="none" stroke="#D6C8AD" strokeOpacity=".42" strokeWidth="1.5"/><path d="M180 43 290 106v148l-110 63L70 254V106z" fill="#20231D" stroke="#A9A27E" strokeOpacity=".58" strokeWidth="2"/>
+<path d="M112 112 180 73l68 39v136l-68 39-68-39z" fill="url(#sealOlive)"/><path d="M112 112 180 151l68-39-68-39z" fill="url(#sealIvory)"/><path d="M112 112v136l68 39V151z" fill="url(#sealCopper)"/><path d="M248 112v136l-68 39V151z" fill="#303A2B"/>
+<path d="M180 73v78m0 0-68-39m68 39 68-39" fill="none" stroke="#F4E7CF" strokeOpacity=".82" strokeWidth="2"/><path d="M140 128 180 151l40-23v82l-40 23-40-23z" fill="#242820" stroke="#E5D6B8" strokeWidth="1.5"/><path d="m148 204 32-55 32 55m-50-17h36" fill="none" stroke="#E9DCC3" strokeWidth="8" strokeLinecap="square" strokeLinejoin="miter"/><circle cx="180" cy="151" r="5" fill="#E8C49A"/><path d="M180 12v18M180 330v18M42 180h18M300 180h18" stroke="#C58E68" strokeWidth="2"/><circle cx="180" cy="180" r="153" fill="none" stroke="#C8B99C" strokeOpacity=".18" strokeDasharray="2 9"/></svg></div>
+<span className="atelier-coordinate atelier-coord-a">N / 01 — STUDIO</span><span className="atelier-coordinate atelier-coord-b">DESIGNED FOR MAKING</span>
+<div className="atelier-note atelier-note-top"><span>01</span><div><b>DISCOVER</b><small>کشف مسیرهای تازه</small></div></div><div className="atelier-note atelier-note-bottom"><span>02</span><div><b>MAKE IT YOURS</b><small>فضایی به انتخاب تو</small></div></div></div>
+<div className="hero-bottomline"><span>DISCOVER <i>✳</i> DESIGN <i>✳</i> MAKE</span><span>NEXORA ONE / THE COMMAND ATELIER</span></div></section>
 
           {notice && <div className="notice" role="status"><span>{notice}</span><button onClick={() => setNotice("")}>×</button></div>}
 

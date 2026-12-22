@@ -2,18 +2,18 @@ import { useEffect, useState } from "react";
 
 type StudioTheme = { id: string; name: string; note: string; bg: string; panel: string; accent: string; coral: string; text: string };
 const themes: StudioTheme[] = [
-  { id:"obsidian", name:"Obsidian Lime", note:"ذغالی عمیق · لایم زنده · مرجانی", bg:"#101313", panel:"#1a2020", accent:"#d8f36a", coral:"#ff8068", text:"#f4f2e9" },
-  { id:"porcelain", name:"Warm Porcelain", note:"کرم گرم · سبز زیتونی · سفالی", bg:"#f0eee6", panel:"#fffdf7", accent:"#718b35", coral:"#c66d55", text:"#252821" },
-  { id:"ultraviolet", name:"Ultraviolet", note:"گرافیت · بنفش الکتریکی · یخی", bg:"#11111b", panel:"#1d1c2b", accent:"#b8a4ff", coral:"#78d9e8", text:"#f3f0ff" },
-  { id:"ember", name:"Ember Studio", note:"زغال · نارنجی گرم · طلایی", bg:"#171311", panel:"#241d19", accent:"#ffb35c", coral:"#e87560", text:"#fff1e5" }
+  { id:"field", name:"Field Notes", note:"سبز جنگلی · کاغذ عاجی · برنز", bg:"#20251e", panel:"#2a3027", accent:"#b5bd8a", coral:"#c38c65", text:"#f1eadb" },
+  { id:"porcelain", name:"Porcelain & Olive", note:"عاجی گرم · زیتونی · مسی", bg:"#eee8da", panel:"#faf6ed", accent:"#6f7950", coral:"#a66f4f", text:"#292d25" },
+  { id:"clay", name:"Clay Workshop", note:"خاک رس · زغال · برنج کهنه", bg:"#29231e", panel:"#352b24", accent:"#d1a078", coral:"#b56f54", text:"#f3e8d9" },
+  { id:"ink", name:"Ink & Brass", note:"جوهر تیره · برنج مات · کاغذ", bg:"#202322", panel:"#2b302c", accent:"#c2ae7b", coral:"#8d9a78", text:"#eee9dc" }
 ];
 
 export default function DesignStudio() {
-  const [theme, setTheme] = useState("obsidian");
+  const [theme, setTheme] = useState("field");
   const [density, setDensity] = useState("balanced");
   const [motion, setMotion] = useState(true);
   const [iconStyle, setIconStyle] = useState("dimensional");
-  const [accent, setAccent] = useState("#d8f36a");
+  const [accent, setAccent] = useState("#b5bd8a");
   const [saved, setSaved] = useState(false);
   const active = themes.find(t => t.id === theme) ?? themes[0];
 
@@ -30,6 +30,22 @@ export default function DesignStudio() {
       }
     } catch { /* Keep safe defaults if local preferences are unavailable. */ }
   }, []);
+
+  useEffect(() => {
+    const shell = document.querySelector<HTMLElement>(".shell");
+    if (!shell) return;
+    shell.style.setProperty("--bg", active.bg);
+    shell.style.setProperty("--panel", active.panel);
+    shell.style.setProperty("--panel2", active.panel);
+    shell.style.setProperty("--text", active.text);
+    shell.style.setProperty("--muted", active.id === "porcelain" ? "#777267" : "#b7b09f");
+    shell.style.setProperty("--line", active.id === "porcelain" ? "#d9cfbd" : "#45483d");
+    shell.style.setProperty("--accent", accent);
+    shell.style.setProperty("--coral", active.coral);
+    shell.dataset.density = density;
+    shell.dataset.iconStyle = iconStyle;
+    shell.dataset.motion = String(motion);
+  }, [active, accent, density, iconStyle, motion]);
 
   const save = () => {
     try {
@@ -65,7 +81,7 @@ export default function DesignStudio() {
         <div className="preview-topline"><span>LIVE PREVIEW</span><span>LOCAL / 01</span></div>
         <div className={"studio-preview density-"+density} style={{background:active.bg,color:active.text,"--preview-panel":active.panel,"--preview-accent":accent,"--preview-coral":active.coral} as React.CSSProperties}>
           <div className="preview-appbar"><div className="preview-brand"><span className="preview-logo"><i/><b/></span><strong>NEXORA</strong></div><span className="preview-menu">•••</span></div>
-          <div className="preview-body"><div className="preview-side"><i/><i/><i/><i/></div><div className="preview-main"><span className="preview-kicker">YOUR CREATIVE SPACE</span><h3>فضای کاری،<br/><em>با امضای تو.</em></h3><p>یک تجربه منسجم، آرام و دقیق.</p><div className="preview-action">شروع تجربه <b>↗</b></div><div className="preview-cards"><div><span className="preview-glyph glyph-a">✳</span><b>هوشمندی</b><small>کنترل و تمرکز</small></div><div><span className="preview-glyph glyph-b">◈</span><b>طراحی</b><small>جزئیات بصری</small></div><div><span className="preview-glyph glyph-c">⌘</span><b>ابزارها</b><small>فضای یکپارچه</small></div></div></div></div>
+          <div className="preview-body"><div className="preview-side"><i/><i/><i/><i/></div><div className="preview-main"><span className="preview-kicker">THE COMMAND ATELIER</span><h3>فضای کاری،<br/><em>با امضای تو.</em></h3><p>یک تجربه منسجم، آرام و دقیق.</p><div className="preview-action">شروع تجربه <b>↗</b></div><div className="preview-cards"><div><span className="preview-glyph glyph-a">✳</span><b>هوشمندی</b><small>کنترل و تمرکز</small></div><div><span className="preview-glyph glyph-b">◈</span><b>طراحی</b><small>جزئیات بصری</small></div><div><span className="preview-glyph glyph-c">⌘</span><b>ابزارها</b><small>فضای یکپارچه</small></div></div></div></div>
           <div className="preview-footer"><span><i/> LOCAL-FIRST</span><span>DESIGNED TO FOCUS</span></div>
         </div>
         <div className="preview-caption"><span>01</span><div><b>پیش‌نمایش زنده رابط</b><small>رنگ و تراکم انتخاب‌شده در همین نمونه دیده می‌شود.</small></div></div>
