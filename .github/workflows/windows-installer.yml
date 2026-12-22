@@ -1,4 +1,4 @@
-name: Windows Installer
+name: Windows Product Installers
 
 on:
   push:
@@ -9,12 +9,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: nexora-windows-installer-${{ github.ref }}
+  group: nexora-windows-installers-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build-windows:
-    name: Build NEXORA ONE for Windows
+    name: Build independent Windows installers
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
@@ -38,27 +38,39 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install JavaScript dependencies
-        run: npm install
-
       - name: Set up stable Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-pc-windows-msvc
 
-      - name: Build frontend
+      # NEXORA ONE — command center installer
+      - name: Install NEXORA ONE dependencies
+        run: npm install
+
+      - name: Build NEXORA ONE frontend
         run: npm run build
 
-      - name: Generate Windows and application icons
+      - name: Generate NEXORA ONE Windows icons
         run: npm run tauri icon src-tauri/icons/icon.svg
 
-      - name: Run Rust unit tests
+      - name: Test NEXORA ONE Rust backend
         run: cargo test --manifest-path src-tauri/Cargo.toml
 
-      - name: Build Windows installers
+      - name: Build NEXORA ONE installers
         run: npm run tauri build
 
-      - name: Install NOTIVA JavaScript dependencies
+      - name: Upload NEXORA ONE installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXORA-ONE-Windows
+          path: |
+            src-tauri/target/release/bundle/msi/*.msi
+            src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      # NOTIVA — independent product installer
+      - name: Install NOTIVA dependencies
         working-directory: products/notiva
         run: npm install
 
@@ -66,7 +78,7 @@ jobs:
         working-directory: products/notiva
         run: npm run build
 
-      - name: Generate NOTIVA Windows and application icons
+      - name: Generate NOTIVA Windows icons
         working-directory: products/notiva
         shell: pwsh
         run: |
@@ -78,20 +90,18 @@ jobs:
             throw "NOTIVA icon generation did not create src-tauri/icons/128x128.png"
           }
 
-      - name: Run NOTIVA Rust unit tests
+      - name: Test NOTIVA Rust backend
         run: cargo test --manifest-path products/notiva/src-tauri/Cargo.toml
 
-      - name: Build NOTIVA Windows installers
+      - name: Build NOTIVA installers
         working-directory: products/notiva
         run: npm run tauri build
 
-      - name: Upload Windows installers
+      - name: Upload NOTIVA installers
         uses: actions/upload-artifact@v4
         with:
-          name: NEXORA-ONE-Windows-Installers
+          name: NOTIVA-Windows
           path: |
-            src-tauri/target/release/bundle/msi/*.msi
-            src-tauri/target/release/bundle/nsis/*.exe
             products/notiva/src-tauri/target/release/bundle/msi/*.msi
             products/notiva/src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
