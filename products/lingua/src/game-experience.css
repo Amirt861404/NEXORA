@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
 .lx-app{--ink:#29352d;--muted:#7d897d;--paper:#fbfaf4;--card:#fffefa;--line:#e8e5d8;--olive:#62864e;--olive-dark:#426b3e;--copper:#bd7849;--gold:#e5ad55;min-height:100vh;background:var(--paper);color:var(--ink);font-family:Vazirmatn,system-ui,sans-serif;display:flex;direction:rtl}
 .lx-app *{box-sizing:border-box}.lx-app button{font:inherit;cursor:pointer}.lx-app button:disabled{opacity:.42;cursor:not-allowed}
 .lx-sidebar{width:242px;flex:0 0 242px;padding:27px 19px 18px;background:#fffefa;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh;z-index:5}
