@@ -66,6 +66,13 @@ jobs:
         working-directory: products/lingua
         run: npm run build
 
+      - name: Generate LINGUA app icons
+        working-directory: products/lingua
+        run: |
+          npx tauri icon src-tauri/icons/icon.svg --output src-tauri/icons
+          cp src-tauri/icons/128x128.png src-tauri/icons/icon.png
+          test -s src-tauri/icons/icon.png
+
       - name: Initialize Tauri Android project
         working-directory: products/lingua
         env:
