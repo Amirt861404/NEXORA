@@ -24,6 +24,10 @@ npm run tauri build
 
 The frontend is responsive and designed for phone interaction. A native Android package still requires initializing the Tauri Android project and building/signing it with the Android SDK, NDK, Java and Rust Android target. That APK/AAB pipeline is not yet verified or published.
 
+## Multimedia learning format
+
+Each lesson is being developed as a coordinated sequence: illustrated concept, video demonstration, listen-and-repeat audio, Persian/English text, and an applied exercise. The first lesson includes an embedded BBC Learning English introduction video (online playback; not bundled for offline use). External video playback requires an internet connection and availability of the provider. The remaining lessons still need individually reviewed, licensed video selections or original lesson footage.
+
 ## Multimedia status and limitations
 
 - **Visual:** lesson-specific vector illustrations are included in the app.
