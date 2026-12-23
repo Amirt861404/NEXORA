@@ -11,15 +11,15 @@ Every lesson follows one coordinated learning sequence:
 3. **Audio:** listen-and-repeat pronunciation and, as the course expands, recorded dialogues and listening comprehension.
 4. **Text:** Persian-first explanations, English examples, vocabulary, translations, grammar and exercises.
 
-The four modes are presented together in each lesson, not as unrelated tools. A lesson's media manifest must identify its image, video, audio and text resources. Missing media must be clearly labelled as in production; never fill a lesson with an unrelated or unreviewed video.
+The four modes are presented together in each lesson, not as unrelated tools. A lesson's media manifest must identify its image, video, audio and text resources. Missing media must be clearly labelled as in production; never fill a lesson with an unrelated or unreviewed video. Required learning media must be packaged locally; external streaming is not an acceptable substitute.
 
 ## Current implementation status
 
 - A1 starter course: 12 structured lessons with vocabulary, phrases, grammar and quizzes.
 - Illustrated lesson scenes and a four-stage media sequence are integrated in the lesson view.
-- The first lesson has one external embedded video example. It requires internet access and is not bundled for offline use.
+- Remote video embeds have been removed from the lesson experience to preserve the offline-first requirement. No lesson-specific local video assets are currently bundled.
 - Other lesson video slots are present in the interface but their individually reviewed videos are not yet supplied.
-- Phrase playback currently uses the device/browser speech-synthesis engine; it is not studio-recorded teacher audio.
+- Phrase playback currently uses the device/browser speech-synthesis engine; it is not studio-recorded teacher audio. Offline speech depends on an installed local English voice on the device.
 - Recorded listening dialogues, microphone recording, speech recognition and pronunciation scoring are not implemented.
 - Progress is stored in localStorage. Native SQLite synchronization is not implemented.
 - A2–C2 are roadmap stages; only the 12 A1 starter lessons currently contain full lesson content.
