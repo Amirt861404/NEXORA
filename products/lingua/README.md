@@ -20,6 +20,8 @@ The four modes are presented together in each lesson, not as unrelated tools. A 
 - Remote video embeds have been removed from the lesson experience to preserve the offline-first requirement. No lesson-specific local video assets are currently bundled.
 - Other lesson video slots are present in the interface but their individually reviewed videos are not yet supplied.
 - Phrase playback currently uses the device/browser speech-synthesis engine; it is not studio-recorded teacher audio. Offline speech depends on an installed local English voice on the device.
+- Lesson playback now selects a Persian (`fa-IR`) or English (`en-US`) device voice based on the text and adds Persian playback controls for vocabulary meanings and phrase translations. Available voices depend on the operating system/browser; offline availability is not guaranteed.
+- The offline bilingual AI tutor is not implemented yet. Its staged architecture and acceptance requirements are documented in `docs/offline-bilingual-ai-tutor.md`.
 - Recorded listening dialogues, microphone recording, speech recognition and pronunciation scoring are not implemented.
 - Progress is stored in localStorage. Native SQLite synchronization is not implemented.
 - A2–C2 are roadmap stages; only the 12 A1 starter lessons currently contain full lesson content.
