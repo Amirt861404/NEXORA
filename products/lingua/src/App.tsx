@@ -90,7 +90,7 @@ export default function App() {
               const isNext = !isDone && item.id === next.id;
               return <div className={"path-row " + (isDone ? "path-done " : "") + (isNext ? "path-current" : "")} key={item.id}>
                 <span className="path-connector"/>
-                <button className="path-node" onClick={() => openLesson(item.id)} aria-label={"شروع درس " + item.title}>{isDone ? "✓" : isNext ? "▶" : String(index + 1).toLocaleString("fa-IR")}</button>
+                <button className="path-node" onClick={() => openLesson(item.id)} aria-label={"شروع درس " + item.title}>{isDone ? "✓" : isNext ? "▶" : (index + 1).toLocaleString("fa-IR")}</button>
                 <button className="path-lesson-card" onClick={() => openLesson(item.id)}><span className="path-unit">درس {String(index + 1).padStart(2, "0").replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)])}</span><b>{item.title}</b><small>{item.subtitle}</small></button>
                 <span className="path-xp">+۲۰ XP</span>
               </div>;
