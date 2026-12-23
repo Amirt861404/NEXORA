@@ -62,7 +62,7 @@ const products: Product[] = [
   { name: "NEXORA SECORE", subtitle: "امنیت کد و اسکن وابستگی‌ها", category: "توسعه‌دهندگان", mark: "N", tone: "blue", state: "planned" },
   { name: "NEXORA OBSERVA", subtitle: "مانیتورینگ، Log، Metrics و Tracing", category: "توسعه‌دهندگان", mark: "N", tone: "pink", state: "planned" },
   { name: "NEXORA BUILDA", subtitle: "ساخت اپلیکیشن با Low-code و No-code", category: "توسعه‌دهندگان", mark: "N", tone: "orange", state: "planned" },
-  { name: "NEXORA LINGUA", subtitle: "آموزش زبان از پایه تا پیشرفته", category: "زبان", mark: "N", tone: "violet", state: "planned" },
+  { name: "LINGUA", subtitle: "یادگیری زبان، واژگان و تمرین روزانه", category: "زبان", mark: "L", tone: "olive", state: "preview" },
   { name: "NEXORA MUSIC", subtitle: "پخش و مدیریت کتابخانه موسیقی", category: "رسانه", mark: "N", tone: "coral", state: "planned" },
   { name: "NEXORA VIDEO", subtitle: "پخش و مدیریت کتابخانه ویدئو", category: "رسانه", mark: "N", tone: "lime", state: "planned" } ,
   { name: "UXORA", subtitle: "طراحی رابط و تجربه کاربری، وایرفریم و پروتوتایپ", category: "گرافیک و طراحی", mark: "U", tone: "coral", state: "planned" },
