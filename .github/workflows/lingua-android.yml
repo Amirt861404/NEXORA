@@ -1,0 +1,80 @@
+name: LINGUA Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "products/lingua/**"
+      - ".github/workflows/lingua-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lingua-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Build LINGUA Android APK
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: Download repository source
+        run: |
+          curl -L "https://api.github.com/repos/Amirt861404/NEXORA/zipball/main" -o "$RUNNER_TEMP/nexora.zip"
+          mkdir "$RUNNER_TEMP/nexora"
+          unzip -q "$RUNNER_TEMP/nexora.zip" -d "$RUNNER_TEMP/nexora"
+          cp -a "$RUNNER_TEMP"/nexora/*/. "$GITHUB_WORKSPACE"/
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK and NDK
+        run: |
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" "ndk;27.0.12077973"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Rust Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - name: Install LINGUA dependencies
+        working-directory: products/lingua
+        run: npm install
+
+      - name: Build web frontend
+        working-directory: products/lingua
+        run: npm run build
+
+      - name: Initialize Tauri Android project
+        working-directory: products/lingua
+        env:
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
+        run: npx tauri android init --ci
+
+      - name: Build Android APK
+        working-directory: products/lingua
+        env:
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
+        run: npx tauri android build --apk
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LINGUA-Android-APK
+          path: products/lingua/src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
