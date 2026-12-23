@@ -1,5 +1,5 @@
 {
-  "catalog_version": 3,
+  "catalog_version": 4,
   "products": [
     {
       "product_id": "vyra",
@@ -425,11 +425,11 @@
       "package": null
     },
     {
-      "product_id": "nexora-lingua",
-      "display_name": "NEXORA LINGUA",
-      "description": "آموزش زبان از پایه تا پیشرفته",
+      "product_id": "lingua",
+      "display_name": "LINGUA",
+      "description": "یادگیری زبان، واژگان، تمرین و مرور هوشمند به‌صورت آفلاین",
       "category": "زبان",
-      "status": "planned",
+      "status": "preview",
       "latest_version": null,
       "package": null
     },
