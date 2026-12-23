@@ -21,7 +21,25 @@ function Mascot({ mood="happy" }: {mood?:"happy"|"think"|"cheer"}) {
  </svg>;
 }
 function todayKey(){ return new Date().toLocaleDateString("en-CA"); }
-function speak(text:string){ if(!("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.82;window.speechSynthesis.speak(u); }
+function speak(text:string){
+ if(!("speechSynthesis" in window)) return;
+ const isPersian=/[\\u0600-\\u06FF]/.test(text);
+ const language=isPersian?"fa-IR":"en-US";
+ const synth=window.speechSynthesis;
+ synth.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=language;
+ utterance.rate=isPersian?0.9:0.82;
+ const chooseVoice=()=>{
+  const voices=synth.getVoices();
+  const voice=voices.find(item=>item.lang.toLowerCase()===language.toLowerCase())
+   ||voices.find(item=>item.lang.toLowerCase().startsWith(isPersian?"fa":"en"));
+  if(voice) utterance.voice=voice;
+ };
+ chooseVoice();
+ if(synth.getVoices().length===0) synth.addEventListener("voiceschanged",chooseVoice,{once:true});
+ synth.speak(utterance);
+}
 function ProgressBar({value}:{value:number}){return <div className="lx-track"><i style={{width:value+"%"}}/></div>}
 export default function App(){
  const [page,setPage]=useState("home");
