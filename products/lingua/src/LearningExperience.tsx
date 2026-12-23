@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { lessons, roadmap, type Lesson } from "./course";
+import { lessons, roadmap } from "./course";
 import "./game-experience.css";
 
 type Progress = { completed: string[]; answers: Record<string, number[]>; startedAt: string; masteredWords?: string[]; dailyDone?: string };
