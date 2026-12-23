@@ -43,6 +43,13 @@ export default function MultimediaLesson({ lesson }: Props) {
       </div>}
     </div>
     <div className="media-instructions"><span>01</span><p>اول تصویر را ببین و مفهوم را حدس بزن؛ سپس عبارت انگلیسی را بخوان و معنی فارسی را مرور کن.</p></div>
+    <div className="video-practice">
+      <div className="audio-title"><div><small>WATCH & UNDERSTAND</small><b>ویدئوی آموزشی درس</b></div><span className="voice-status">ویدئوی آنلاین</span></div>
+      {lesson.id === "a1-01" ? <>
+        <div className="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/I_tRSrPru94?rel=0&modestbranding=1" title="BBC Learning English — How to introduce yourself" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>
+        <div className="video-caption"><b>BBC Learning English · Easy English Conversations</b><span>مکالمهٔ معرفی خود و آشنایی — برای دیدن ویدئو اتصال اینترنت لازم است.</span><a href="https://www.youtube.com/watch?v=I_tRSrPru94" target="_blank" rel="noreferrer">باز کردن ویدئو در YouTube ↗</a></div>
+      </> : <div className="video-coming"><b>بخش ویدئوی این درس</b><span>برای این درس هنوز ویدئوی منتخب و دارای مجوز به مجموعه اضافه نشده است. محتوای تصویری، متنی و تمرین تلفظ آن در دسترس است.</span></div>}
+    </div>
     <div className="audio-practice">
       <div className="audio-title"><div><small>LISTEN & REPEAT</small><b>به تلفظ گوش بده و تکرار کن</b></div><span className={voiceAvailable ? "voice-status ready" : "voice-status"}>{voiceAvailable ? "صدای دستگاه" : "صوت در دسترس نیست"}</span></div>
       {lesson.phrases.slice(0, 3).map((phrase, index) => <div className="audio-line" key={phrase.en}><span>{String(index + 1).padStart(2, "0")}</span><div><b dir="ltr">{phrase.en}</b><small>{phrase.fa}</small></div><button type="button" disabled={!voiceAvailable} onClick={() => play(phrase.en)} aria-label={"پخش تلفظ " + phrase.en}>▶</button></div>)}
