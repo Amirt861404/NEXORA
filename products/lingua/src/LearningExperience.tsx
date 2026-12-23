@@ -38,7 +38,8 @@ export default function App(){
  const [reward,setReward]=useState(false);
  const lesson=lessons.find(x=>x.id===active)||lessons[0];
  const done=progress.completed.length;
- const correctAnswers=lessons.reduce((total,l)=>total+l.practice.reduce((count,q,i)=>count+((progress.answers[l.id]||[])[i]===q.answer?1:0),0),0);\n const xp=done*20+correctAnswers*2+(progress.dailyCompleted||[]).length*5;
+ const correctAnswers=lessons.reduce((total,l)=>total+l.practice.reduce((count,q,i)=>count+((progress.answers[l.id]||[])[i]===q.answer?1:0),0),0);
+ const xp=done*20+correctAnswers*2+(progress.dailyCompleted||[]).length*5;
  const words=useMemo(()=>lessons.flatMap(l=>l.vocabulary.map(v=>({...v,unit:l.unit}))),[]);
  const dailyPool=useMemo(()=>lessons.flatMap(l=>l.practice.map(q=>({...q,lesson:l.title}))),[]);
  const daily=dailyPool[dailyIndex%dailyPool.length];
